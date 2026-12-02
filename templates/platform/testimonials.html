@@ -1,0 +1,37 @@
+{% extends 'platform/page.html' %}
+{% set heading = 'Testimonials' %}
+{% set intro = 'What clients and partners say about working with UUCC on websites, software and infrastructure.' %}
+{% block page_cta %}
+<div class="cta-row">
+  <a class="btn btn-solid" href="{{ url_for('platform.request_quote') }}">Start a project</a>
+  <a class="btn btn-line" href="{{ url_for('platform.case_studies') }}">Case studies</a>
+</div>
+{% endblock %}
+{% block page_body %}
+{% if items %}
+<div class="cards testimonial-cards">
+  {% for t in items %}
+  <article class="card testimonial-card">
+    <blockquote><p>“{{ t.quote }}”</p></blockquote>
+    <div class="testimonial-meta">
+      <strong>{{ t.client_name }}</strong>
+      {% if t.company %}<span class="muted"> · {{ t.company }}</span>{% endif %}
+      {% if t.rating %}<span class="rating" aria-label="{{ t.rating }} out of 5">{{ '★' * t.rating }}{{ '☆' * (5 - t.rating) }}</span>{% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+  <div class="empty-art" aria-hidden="true">
+    <svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#f6f8fc"/><path d="M60 50h80v60H90l-20 25V110H60V50z" fill="#eef2fb" stroke="#dde3ef"/><path d="M180 50h80v60h-50l-20 25V110h-10V50z" fill="#eef2fb" stroke="#dde3ef"/><text x="85" y="90" font-size="28" fill="#0b1e45">“</text><text x="205" y="90" font-size="28" fill="#0b1e45">“</text></svg>
+  </div>
+  <h2>Client feedback coming soon</h2>
+  <p class="muted">Verified testimonials from recent engagements will be published here. Explore projects and case studies for delivery examples.</p>
+  <div class="cta-row">
+    <a class="btn btn-solid" href="{{ url_for('pub.projects') }}">View projects</a>
+    <a class="btn btn-line" href="{{ url_for('platform.request_quote') }}">Request a quote</a>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

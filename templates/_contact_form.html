@@ -1,0 +1,18 @@
+<form method="post" action="{{ url_for('pub.contact') }}" class="form" id="contact-form" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="hp" aria-hidden="true"><label>Leave blank <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  {% if errors.form %}<p class="err-box" role="alert">{{ errors.form }}</p>{% endif %}
+  <div class="row2">
+    <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" value="{{ form.name }}" required maxlength="120" autocomplete="name"{% if errors.name %} aria-invalid="true"{% endif %}>{% if errors.name %}<p class="err">{{ errors.name }}</p>{% endif %}</div>
+    <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" name="email" value="{{ form.email }}" required maxlength="254" autocomplete="email"{% if errors.email %} aria-invalid="true"{% endif %}>{% if errors.email %}<p class="err">{{ errors.email }}</p>{% endif %}</div>
+  </div>
+  <div class="row2">
+    <div class="field"><label for="f-phone">Phone <span class="opt">(optional)</span></label><input id="f-phone" type="tel" name="phone" value="{{ form.phone }}" maxlength="30" autocomplete="tel">{% if errors.phone %}<p class="err">{{ errors.phone }}</p>{% endif %}</div>
+    <div class="field"><label for="f-subject">Subject</label><input id="f-subject" name="subject" value="{{ form.subject }}" required maxlength="200">{% if errors.subject %}<p class="err">{{ errors.subject }}</p>{% endif %}</div>
+  </div>
+  <div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="6" required maxlength="5000">{{ form.message }}</textarea>{% if errors.message %}<p class="err">{{ errors.message }}</p>{% endif %}</div>
+  <div class="form-actions">
+    <button class="btn btn-solid" type="submit">Send message</button>
+    {% if wa_link %}<a class="btn btn-line" href="{{ wa_link }}?text={{ 'Hello UUCC, I would like to know more about your services.'|urlencode }}" target="_blank" rel="noopener">{{ icon('chat', 18) }} Message on WhatsApp</a>{% endif %}
+  </div>
+</form>

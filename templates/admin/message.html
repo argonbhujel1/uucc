@@ -1,0 +1,7 @@
+{% extends "admin/base.html" %}{% block title %}Message{% endblock %}
+{% block body %}<h2>{{ m.subject }}</h2><div class="card">
+<p><strong>{{ m.name }}</strong> &lt;<a href="mailto:{{ m.email }}">{{ m.email }}</a>&gt;{% if m.phone %}<br>Phone: {{ m.phone }}{% endif %}<br><small>{{ m.created_at.strftime('%Y-%m-%d %H:%M') }} UTC</small></p>
+<p style="white-space:pre-wrap">{{ m.message }}</p>
+<a class="btn" href="mailto:{{ m.email }}?subject={{ ('Re: ' ~ m.subject)|urlencode }}">Reply by email</a>
+<form method="post" action="{{ url_for('adm.message_unread', id=m.id) }}" style="display:inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn line">Mark unread</button></form>
+<a class="btn line" href="{{ url_for('adm.messages') }}">Back</a></div>{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'platform/page.html' %}
+{% set heading = 'FAQ Centre' %}
+{% set intro = 'Clear answers about UUCC services, delivery, support and how we work with clients across Nepal.' %}
+{% block page_cta %}
+<div class="cta-row">
+  <a class="btn btn-solid" href="{{ url_for('pub.contact') }}">Ask a question</a>
+  <a class="btn btn-line" href="{{ url_for('platform.request_quote') }}">Request a quote</a>
+</div>
+{% endblock %}
+{% block page_body %}
+{% if faqs %}
+<div class="faq-list">
+  {% for f in faqs %}
+  <details class="card faq-item">
+    <summary><strong>{{ f.question }}</strong></summary>
+    <div class="prose">{{ f.answer|text_html }}</div>
+  </details>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+  <div class="empty-art" aria-hidden="true">
+    <svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#f6f8fc"/><circle cx="160" cy="70" r="36" fill="#eef2fb" stroke="#dde3ef" stroke-width="2"/><text x="160" y="82" text-anchor="middle" font-size="36" font-family="Schibsted Grotesk,sans-serif" fill="#0b1e45" font-weight="700">?</text><rect x="80" y="125" width="160" height="12" rx="3" fill="#dde3ef"/><rect x="100" y="145" width="120" height="10" rx="3" fill="#eef2fb"/></svg>
+  </div>
+  <h2>FAQs will appear here</h2>
+  <p class="muted">Common questions about scope, timelines, support and engagement models will be published in this centre. For anything urgent, contact us directly.</p>
+  <div class="cta-row">
+    <a class="btn btn-solid" href="{{ url_for('pub.contact') }}">Contact UUCC</a>
+    <a class="btn btn-line" href="{{ url_for('platform.request_quote') }}">Request a quote</a>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

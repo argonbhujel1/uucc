@@ -1,0 +1,57 @@
+{% extends 'platform/page.html' %}
+{% set heading = 'Welcome, ' + current_user.name %}
+{% set intro = 'Live status of your projects and support tickets with UUCC.' %}
+{% block page_body %}
+<div style="display:flex;justify-content:flex-end;margin-bottom:1.5rem">
+  <form method="post" action="{{ url_for('platform.portal_logout') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-line" type="submit">Sign out</button>
+  </form>
+</div>
+
+<section style="margin-bottom:2.5rem">
+  <h2>Your projects</h2>
+  {% if projects %}
+  <div class="cards">
+    {% for p in projects %}
+    <article class="card">
+      <h3>{{ p.title }}</h3>
+      {% if p.description %}<p class="muted">{{ p.description }}</p>{% endif %}
+      <p><strong>Status:</strong> {{ p.status|replace('_',' ')|title }}</p>
+      <p><strong>Progress:</strong> {{ p.progress or 0 }}%</p>
+      <progress max="100" value="{{ p.progress or 0 }}" style="width:100%;height:10px"></progress>
+      {% if p.due_date %}<p class="muted">Due: {{ p.due_date.strftime('%d %b %Y') }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="muted">No projects have been assigned yet. UUCC will add them here after kickoff.</p>
+  {% endif %}
+</section>
+
+<section style="margin-bottom:2.5rem">
+  <h2>Support tickets</h2>
+  {% if tickets %}
+  {% for t in tickets %}
+  <article class="card" style="margin-bottom:1rem">
+    <strong>#{{ t.id }} · {{ t.subject }}</strong>
+    <p>{{ t.message }}</p>
+    <p class="muted">Status: {{ t.status|replace('_',' ')|title }} · Priority: {{ t.priority or 'normal' }}</p>
+    {% if t.staff_reply %}<blockquote style="border-left:3px solid #1f56e0;padding-left:1rem;margin:1rem 0"><strong>UUCC reply:</strong><br>{{ t.staff_reply }}</blockquote>{% endif %}
+  </article>
+  {% endfor %}
+  {% else %}
+  <p class="muted">No tickets yet.</p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>Open a support ticket</h2>
+  <form method="post" action="{{ url_for('platform.portal_ticket') }}" class="card form-card" style="max-width:520px">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Subject<input name="subject" required maxlength="200"></label>
+    <label>Message<textarea name="message" required minlength="10" maxlength="5000" rows="5"></textarea></label>
+    <button class="btn btn-solid" type="submit">Submit ticket</button>
+  </form>
+</section>
+{% endblock %}

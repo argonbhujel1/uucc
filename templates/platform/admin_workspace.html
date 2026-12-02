@@ -1,0 +1,181 @@
+{% extends 'admin/base.html' %}
+{% block title %}Business workspace{% endblock %}
+{% block body %}
+{% set role = current_user.role|default('owner') %}
+<h2>UUCC Business Workspace</h2>
+<p>Leads, quotations, client support and applications.</p>
+
+<div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1rem;margin:1.5rem 0">
+  {% for k,v in counts.items() %}
+  <div class="stat card" style="text-align:center;padding:1rem"><b style="font-size:1.5rem;display:block">{{ v }}</b>{{ k|title }}</div>
+  {% endfor %}
+</div>
+
+{% if role != 'support' %}
+<h3>Leads / CRM</h3>
+<table>
+  <tr><th>Name</th><th>Company</th><th>Contact</th><th>Stage</th><th>Update</th></tr>
+  {% for x in leads %}
+  <tr>
+    <td>{{ x.name }}</td>
+    <td>{{ x.company }}</td>
+    <td>{{ x.email }}<br>{{ x.phone }}</td>
+    <td>{{ x.stage }}</td>
+    <td>
+      <form method="post" action="{{ url_for('platform.lead_stage', item_id=x.id) }}" style="display:flex;gap:.4rem;align-items:center">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <select name="stage">
+          {% for s in ['new','contacted','qualified','proposal','won','lost'] %}
+          <option {% if x.stage==s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit">Save</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5">No leads yet. Quote requests create leads automatically.</td></tr>
+  {% endfor %}
+</table>
+
+<h3>Quote requests</h3>
+<table>
+  <tr><th>Customer</th><th>Service</th><th>Budget</th><th>Details</th><th>Status</th></tr>
+  {% for q in quotes %}
+  <tr>
+    <td>{{ q.name }}<br>{{ q.email }}</td>
+    <td>{{ q.service }}</td>
+    <td>{{ q.budget }}</td>
+    <td>{{ q.details }}</td>
+    <td>{{ q.status }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5">No quote requests.</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+<h3>Support tickets</h3>
+{% for t in tickets %}
+<article class="card" style="margin-bottom:1rem">
+  <strong>#{{ t.id }} · {{ t.subject }}</strong>
+  <p>{{ t.message }}</p>
+  <p class="muted">Client ID {{ t.client_id }} · {{ t.status }} · {{ t.priority or 'normal' }}</p>
+  <form method="post" action="{{ url_for('platform.ticket_reply', item_id=t.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <textarea name="staff_reply" rows="3" style="width:100%">{{ t.staff_reply }}</textarea>
+    <select name="status">
+      {% for s in ['open','in_progress','resolved','closed'] %}
+      <option {% if t.status==s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Save reply</button>
+  </form>
+</article>
+{% else %}
+<p>No tickets.</p>
+{% endfor %}
+
+{% if role != 'support' %}
+<h3>Create a support ticket (for a client)</h3>
+<form method="post" action="{{ url_for('platform.ticket_create') }}" class="card" style="max-width:560px;margin-bottom:2rem">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label style="display:block;margin-bottom:.7rem">Client
+    <select name="client_id" required style="display:block;width:100%">
+      <option value="">Select client</option>
+      {% for c in clients %}<option value="{{ c.id }}">{{ c.name }} · {{ c.email }}</option>{% endfor %}
+    </select>
+  </label>
+  <label style="display:block;margin-bottom:.7rem">Subject
+    <input name="subject" required maxlength="200" style="display:block;width:100%">
+  </label>
+  <label style="display:block;margin-bottom:.7rem">Message
+    <textarea name="message" required minlength="10" rows="4" style="display:block;width:100%"></textarea>
+  </label>
+  <label style="display:block;margin-bottom:.7rem">Priority
+    <select name="priority"><option>normal</option><option>high</option><option>low</option></select>
+  </label>
+  <button type="submit">Create ticket</button>
+</form>
+
+{% if role in ('owner','manager') %}
+<h3>Job applications</h3>
+<table>
+  <tr><th>Name</th><th>Email</th><th>Portfolio</th><th>Cover letter</th></tr>
+  {% for a in applications %}
+  <tr>
+    <td>{{ a.name }}</td>
+    <td>{{ a.email }}</td>
+    <td>{% if a.portfolio_url %}<a href="{{ a.portfolio_url }}" rel="noopener" target="_blank">Open</a>{% endif %}</td>
+    <td>{{ a.cover_letter }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4">No applications.</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+{% if role in ('owner', 'manager') %}
+<h3>Provision a client login</h3>
+<p class="muted">Creates a portal account. Share the temporary password with the client securely.</p>
+<form method="post" action="{{ url_for('platform.client_create') }}" class="card" style="max-width:560px;margin-bottom:1.5rem">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label style="display:block;margin-bottom:.7rem">Client name
+    <input name="name" placeholder="Client name" required minlength="2" style="display:block;width:100%">
+  </label>
+  <label style="display:block;margin-bottom:.7rem">Email
+    <input name="email" type="email" placeholder="Email" required style="display:block;width:100%">
+  </label>
+  <label style="display:block;margin-bottom:.7rem">Temporary password (12+ characters)
+    <input name="password" type="password" minlength="12" placeholder="Temporary password" required style="display:block;width:100%">
+  </label>
+  <button type="submit">Create client</button>
+</form>
+
+<h3>Assign a project to a client</h3>
+<p class="muted">Client will see this project and live progress in their portal.</p>
+<form method="post" action="{{ url_for('platform.client_project_create') }}" class="card" style="max-width:560px;margin-bottom:1.5rem">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label style="display:block;margin-bottom:.7rem">Client
+    <select name="client_id" required style="display:block;width:100%">
+      <option value="">Select client</option>
+      {% for c in clients %}<option value="{{ c.id }}">{{ c.name }} · {{ c.email }}</option>{% endfor %}
+    </select>
+  </label>
+  <label style="display:block;margin-bottom:.7rem">Project title
+    <input name="title" placeholder="Project title" required style="display:block;width:100%">
+  </label>
+  <label style="display:block;margin-bottom:.7rem">Status
+    <select name="status" style="display:block;width:100%">
+      <option value="planning">Planning</option>
+      <option value="in_progress">In progress</option>
+      <option value="review">Review</option>
+      <option value="completed">Completed</option>
+      <option value="on_hold">On hold</option>
+    </select>
+  </label>
+  <label style="display:block;margin-bottom:.7rem">Progress %
+    <input name="progress" type="number" min="0" max="100" value="0" style="display:block;width:100%">
+  </label>
+  <label style="display:block;margin-bottom:.7rem">Description
+    <textarea name="description" placeholder="Project details" rows="3" style="display:block;width:100%"></textarea>
+  </label>
+  <button type="submit">Assign project</button>
+</form>
+
+{% if clients %}
+<h3>Existing clients</h3>
+<table>
+  <tr><th>Name</th><th>Email</th><th>Active</th></tr>
+  {% for c in clients %}
+  <tr><td>{{ c.name }}</td><td>{{ c.email }}</td><td>{{ 'Yes' if c.active else 'No' }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+<p><a href="{{ url_for('platform.roles') }}">Manage admin roles</a></p>
+{% endif %}
+{% endif %}
+
+<p style="margin-top:2rem"><a href="{{ url_for('platform.analytics') }}">View analytics</a></p>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'platform/page.html' %}
+{% set heading = 'Insights' %}
+{% set intro = 'Practical notes on web systems, software delivery, networks and digital operations for businesses in Nepal.' %}
+{% block page_cta %}
+<div class="cta-row"><a class="btn btn-solid" href="{{ url_for('platform.request_quote') }}">Talk to UUCC</a></div>
+{% endblock %}
+{% block page_body %}
+{% if posts %}
+<div class="cards insight-cards">
+  {% for p in posts %}
+  <article class="card insight-card">
+    <h2><a href="{{ url_for('platform.blog_post', slug=p.slug) }}">{{ p.title }}</a></h2>
+    {% if p.summary %}<p class="muted">{{ p.summary }}</p>{% endif %}
+    <p class="meta"><span>{{ p.author or 'UUCC Team' }}</span>{% if p.published_at %} · {{ p.published_at.strftime('%d %b %Y') }}{% endif %}</p>
+    <a class="textlink" href="{{ url_for('platform.blog_post', slug=p.slug) }}">Read article</a>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+  <div class="empty-art" aria-hidden="true">
+    <svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#f6f8fc"/><rect x="50" y="35" width="220" height="28" rx="4" fill="#eef2fb" stroke="#dde3ef"/><rect x="50" y="75" width="180" height="14" rx="3" fill="#dde3ef"/><rect x="50" y="100" width="200" height="14" rx="3" fill="#dde3ef"/><rect x="50" y="125" width="140" height="14" rx="3" fill="#dde3ef"/></svg>
+  </div>
+  <h2>Insights coming soon</h2>
+  <p class="muted">We will publish practical articles on systems, security, deployment and digital operations. Check back shortly.</p>
+  <div class="cta-row">
+    <a class="btn btn-solid" href="{{ url_for('pub.services') }}">Explore services</a>
+    <a class="btn btn-line" href="{{ url_for('pub.contact') }}">Contact us</a>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head"><div class="wrap"><h1>Services</h1><p class="lead">{{ site.services_intro }}</p></div></section>
+<section class="block"><div class="wrap">
+  <ul class="svc-list">
+    {% for sv in services %}<li class="reveal"><a href="{{ url_for('pub.service', slug=sv.slug) }}"><span class="svc-ic">{{ icon(sv.icon, 26) }}</span><span class="svc-t">{{ sv.title }}</span><span class="svc-s">{{ sv.summary }}</span><span class="svc-go">{{ icon('arrow', 22) }}<span class="sr">View {{ sv.title }}</span></span></a></li>
+    {% else %}<li class="empty">No services are published yet.</li>{% endfor %}
+  </ul>
+</div></section>
+{% endblock %}

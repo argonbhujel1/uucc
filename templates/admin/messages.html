@@ -1,0 +1,6 @@
+{% extends "admin/base.html" %}{% block title %}Messages{% endblock %}
+{% block body %}<h2>Contact messages</h2>
+<table><tr><th>From</th><th>Subject</th><th>Received</th><th></th></tr>
+{% for m in rows %}<tr class="{{ '' if m.is_read else 'unread' }}"><td>{{ m.name }}<br><small>{{ m.email }}</small></td><td><a href="{{ url_for('adm.message', id=m.id) }}">{{ m.subject }}</a></td><td>{{ m.created_at.strftime('%Y-%m-%d %H:%M') }} UTC</td>
+<td><form method="post" action="{{ url_for('adm.message_delete', id=m.id) }}" onsubmit="return confirm('Delete message?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn danger" style="padding:.2rem .6rem">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="4">No messages yet.</td></tr>{% endfor %}</table>{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'platform/page.html' %}
+{% set heading = 'Project Brief' %}
+{% set intro = 'Share the essentials of what you want to build. A clear brief helps us estimate scope, timeline and the right engagement model.' %}
+{% block page_cta %}
+<div class="cta-row"><a class="btn btn-line" href="{{ url_for('platform.request_quote') }}">Prefer a short quote form?</a></div>
+{% endblock %}
+{% block page_body %}
+{% if result %}
+<div class="card success-card">
+  <h2>Brief received</h2>
+  <p class="muted">Thank you. Our team will review your inputs and follow up with next steps.</p>
+  <a class="btn btn-solid" href="{{ url_for('pub.index') }}">Back to homepage</a>
+</div>
+{% else %}
+<form method="post" class="card form-card brief-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="form-grid">
+    <label>What do you want to build?<input name="project_type" required maxlength="200" placeholder="e.g. Company website, booking system, network upgrade"></label>
+    <label>Main goal<input name="goal" required maxlength="300" placeholder="e.g. Generate leads, manage inventory, improve uptime"></label>
+    <label>Target audience<input name="audience" maxlength="300" placeholder="e.g. Local customers, staff, partners"></label>
+    <label>Budget range<input name="budget" maxlength="120" placeholder="e.g. NPR 50,000–150,000"></label>
+    <label>Timeline<input name="timeline" maxlength="120" placeholder="e.g. 4–6 weeks"></label>
+    <label>Reference sites or systems<input name="references" maxlength="500" placeholder="Links or names of products you like"></label>
+  </div>
+  <label>Required features & notes<textarea name="features" rows="6" maxlength="5000" placeholder="List must-have features, integrations, constraints or anything else we should know."></textarea></label>
+  <div class="sr" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <button class="btn btn-solid" type="submit">Submit project brief</button>
+</form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "admin/base.html" %}{% block title %}SEO{% endblock %}
+{% block body %}<h2>SEO metadata</h2><p class="help">Leave blank to use the automatic title and description. Services and projects have their own SEO fields. Google Search Console verification is under General and brand.</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% for key, label in pages %}{% set r = rows.get(key) %}<div class="card"><strong>{{ label }}</strong>
+<div class="field"><label>Title</label><input type="text" name="{{ key }}__title" value="{{ r.title if r else '' }}" maxlength="200"></div>
+<div class="field"><label>Description</label><textarea name="{{ key }}__description" maxlength="300">{{ r.description if r else '' }}</textarea></div>
+<div class="field"><label>Social share image</label><select name="{{ key }}__og"><option value="">Default</option>{% for m in media %}<option value="{{ m.id }}" {{ 'selected' if r and r.og_image_id==m.id }}>{{ m.filename }} (#{{ m.id }})</option>{% endfor %}</select></div>
+<div class="field check"><label><input type="checkbox" name="{{ key }}__noindex" {{ 'checked' if r and r.noindex }}> Hide from search engines (noindex)</label></div>
+{% if errors[key] %}<p class="err">{{ errors[key] }}</p>{% endif %}</div>{% endfor %}
+<button class="btn">Save SEO settings</button></form>{% endblock %}

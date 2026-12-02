@@ -1,0 +1,32 @@
+{% extends 'admin/base.html' %}
+{% block title %}Edit {{ kind }}{% endblock %}
+{% block body %}
+<h2>Edit {{ kind|replace('-',' ')|title }}</h2>
+<form method="post" enctype="multipart/form-data" class="card" style="max-width:640px">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% for f in fields %}
+  <label style="display:block;margin-bottom:.9rem;font-weight:600">
+    {{ f|replace('_',' ')|title }}
+    {% if f in ['bio','challenge','solution','outcome','quote','answer','description','features','body','summary'] %}
+    <textarea name="{{ f }}" rows="5" style="display:block;width:100%;margin-top:.35rem">{{ obj|attr(f) }}</textarea>
+    {% else %}
+    <input name="{{ f }}" value="{{ obj|attr(f) }}" style="display:block;width:100%;margin-top:.35rem;padding:.5rem">
+    {% endif %}
+  </label>
+  {% endfor %}
+  {% if kind == 'team' %}
+  <label style="display:block;margin-bottom:.9rem;font-weight:600">
+    Photo {% if obj.photo_id %}<span class="muted">(current photo will be replaced if you upload a new one)</span>{% endif %}
+    {% if obj.photo_id %}
+    <div style="margin:.5rem 0"><img src="{{ url_for('pub.media', mid=obj.photo_id) }}" alt="" style="max-width:120px;border:1px solid #dde3ef"></div>
+    {% endif %}
+    <input type="file" name="photo" accept="image/png,image/jpeg,image/webp,image/gif" style="display:block;width:100%;margin-top:.35rem">
+  </label>
+  {% endif %}
+  <button class="btn" type="submit">Save changes</button>
+</form>
+<form method="post" action="{{ url_for('platform.content_delete', kind=kind, item_id=obj.id) }}" style="margin-top:1rem" onsubmit="return confirm('Delete permanently?')">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit" class="btn" style="background:#b00;color:#fff">Delete</button>
+</form>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head"><div class="wrap"><h1>Contact</h1><p class="lead">{{ site.contact_intro }}</p></div></section>
+<section class="block"><div class="wrap split">
+  <div class="split-head">{% include "_contact_info.html" %}</div>
+  <div class="split-body">{% include "_contact_form.html" %}</div>
+</div></section>
+{% endblock %}

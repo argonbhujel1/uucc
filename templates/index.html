@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">{{ site.company_name }}</p>
+      <h1>{{ site.hero_title }}</h1>
+      <p class="lead">{{ site.hero_text }}</p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="{{ url_for('pub.services') }}">{{ site.hero_cta1 }}</a>
+        <a class="btn btn-line" href="{{ url_for('pub.contact') }}">{{ site.hero_cta2 }}</a>
+      </div>
+    </div>
+    <div class="hero-visual">{% include "_hero_art.html" %}</div>
+  </div>
+</section>
+
+<section class="block" id="about">
+  <div class="wrap split">
+    <div class="split-head"><h2>About UUCC</h2><a class="textlink" href="{{ url_for('pub.about') }}">Read more about us</a></div>
+    <div class="split-body">
+      <div class="prose big">{{ site.about_intro|text_html }}</div>
+      <div class="mv">
+        <div><h3>Mission</h3><p>{{ site.mission }}</p></div>
+        <div><h3>Vision</h3><p>{{ site.vision }}</p></div>
+      </div>
+      <h3 class="sub">Core values</h3>
+      <dl class="values">{% for t, d in site['values']|pairs %}<div><dt>{{ t }}</dt><dd>{{ d }}</dd></div>{% endfor %}</dl>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="services">
+  <div class="wrap">
+    <div class="sec-head"><h2>{{ site.services_title }}</h2><p>{{ site.services_intro }}</p></div>
+    <ul class="svc-list">
+      {% for sv in services %}
+      <li class="reveal"><a href="{{ url_for('pub.service', slug=sv.slug) }}">
+        <span class="svc-ic">{{ icon(sv.icon, 26) }}</span>
+        <span class="svc-t">{{ sv.title }}</span>
+        <span class="svc-s">{{ sv.summary }}</span>
+        <span class="svc-go">{{ icon('arrow', 22) }}<span class="sr">View {{ sv.title }}</span></span>
+      </a></li>
+      {% else %}<li class="empty">Services will appear here once they are added in the admin dashboard.</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="block dark" id="why">
+  <div class="wrap">
+    <div class="sec-head"><h2>{{ site.why_title }}</h2></div>
+    <div class="why-grid">
+      {% for t, d in site.why_items|pairs %}<div class="why"><h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if site.show_projects_home %}
+<section class="block" id="projects">
+  <div class="wrap">
+    <div class="sec-head"><h2>{{ site.projects_title }}</h2><p>{{ site.projects_intro }}</p></div>
+    {% include "_projects_grid.html" %}
+    {% if projects %}<p class="more"><a class="textlink" href="{{ url_for('pub.projects') }}">View all projects</a></p>{% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if site.show_partners_home and partners %}
+<section class="block alt" id="partners">
+  <div class="wrap">
+    <div class="sec-head"><h2>{{ site.partners_title }}</h2><p>{{ site.partners_intro }}</p></div>
+    {% include "_partners_grid.html" %}
+  </div>
+</section>
+{% endif %}
+
+<section class="block" id="contact">
+  <div class="wrap split">
+    <div class="split-head"><h2>{{ site.contact_title }}</h2><p>{{ site.contact_intro }}</p>{% include "_contact_info.html" %}</div>
+    <div class="split-body">{% include "_contact_form.html" %}</div>
+  </div>
+</section>
+{% endblock %}

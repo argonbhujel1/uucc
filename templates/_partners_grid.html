@@ -1,0 +1,13 @@
+{% if partners %}
+<ul class="partner-grid">
+  {% for p in partners %}
+  <li>
+    {% set inner %}{% if p.logo %}<img src="{{ url_for('pub.media', mid=p.logo.id) }}" alt="{{ p.name }}" loading="lazy" decoding="async"{% if p.logo.width %} width="{{ p.logo.width }}" height="{{ p.logo.height }}"{% endif %}>{% else %}<span class="pname">{{ p.name }}</span>{% endif %}{% endset %}
+    {% if p.url %}<a class="plogo" href="{{ p.url }}" target="_blank" rel="noopener" aria-label="{{ p.name }}">{{ inner }}</a>{% else %}<div class="plogo">{{ inner }}</div>{% endif %}
+    <h3>{{ p.name }}</h3>{% if p.description %}<p>{{ p.description }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">Partner organisations will be listed here once partnerships are confirmed.</p>
+{% endif %}

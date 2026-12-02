@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero platform-hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">UUCC · Universal Utility & Computing Company</p>
+      <h1>{{ heading }}</h1>
+      {% if intro %}<p class="lead">{{ intro }}</p>{% endif %}
+      {% block page_cta %}{% endblock %}
+    </div>
+    <div class="hero-visual">
+      {% block page_visual %}
+      <svg class="hero-art" viewBox="0 0 560 420" role="img" aria-hidden="true">
+        <defs><pattern id="pg" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#dfe5f1" stroke-width="1"/></pattern></defs>
+        <rect width="560" height="420" fill="url(#pg)"/>
+        <rect x="160" y="110" width="240" height="200" fill="none" stroke="#2f6bff" stroke-width="1" stroke-dasharray="4 6"/>
+        <rect x="200" y="150" width="160" height="120" fill="#0b1e45"/>
+        <path d="M250 185v30a20 20 0 0 0 40 0v-30" stroke="#fff" stroke-width="4" fill="none"/>
+        <rect x="282" y="178" width="10" height="10" fill="#4d8bff"/>
+        <g fill="#fff" stroke="#0b1e45" stroke-width="1.5">
+          <rect x="60" y="140" width="48" height="48"/><rect x="60" y="230" width="48" height="48"/>
+          <rect x="452" y="140" width="48" height="48"/><rect x="452" y="230" width="48" height="48"/>
+        </g>
+        <g fill="none" stroke="#9fb0cf" stroke-width="1.5">
+          <path d="M108 164H200"/><path d="M108 254H200"/><path d="M360 164H452"/><path d="M360 254H452"/>
+        </g>
+      </svg>
+      {% endblock %}
+    </div>
+  </div>
+</section>
+<section class="block">
+  <div class="wrap">
+    {% block page_body %}{% endblock %}
+  </div>
+</section>
+{% endblock %}

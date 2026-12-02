@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>{% block title %}Admin{% endblock %} | UUCC</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}"></head><body>
+{% if current_user.is_authenticated %}
+<div class="shell"><nav class="side" aria-label="Admin">
+  <h1>UUCC Admin</h1>
+  <a href="{{ url_for('adm.dashboard') }}">Dashboard</a>
+  <a href="{{ url_for('platform.workspace') }}">Business workspace</a>
+  {% if (current_user.role|default('owner')) in ('owner','manager') %}<a href="{{ url_for('platform.analytics') }}">Analytics</a>{% endif %}
+  {% if (current_user.role|default('owner')) != 'support' %}<div class="sep">Platform content</div>
+  {% for kind,label in [('team','Team'),('case-studies','Case Studies'),('testimonials','Testimonials'),('faqs','FAQ Centre'),('packages','Service Packages'),('careers','Careers'),('blog','Insights')] %}<a href="{{ url_for('platform.content_manager',kind=kind) }}">{{ label }}</a>{% endfor %}{% endif %}
+  <div class="sep">Content</div>
+  {% for g in groups_nav %}<a href="{{ url_for('adm.settings', group=g[0]) }}">{{ g[1] }}</a>{% endfor %}
+  <a href="{{ url_for('adm.services_list') }}">Services</a>
+  <a href="{{ url_for('adm.projects_list') }}">Projects</a>
+  <a href="{{ url_for('adm.partners_list') }}">Partners</a>
+  <a href="{{ url_for('adm.media_list') }}">Media library</a>
+  <a href="{{ url_for('adm.seo') }}">SEO metadata</a>
+  <div class="sep">Inbox</div>
+  <a href="{{ url_for('adm.messages') }}">Messages</a>
+  <div class="sep">Account</div>
+  <a href="{{ url_for('adm.account') }}">Password</a>
+  <a href="{{ url_for('pub.index') }}" target="_blank" rel="noopener">View website</a>
+  <form method="post" action="{{ url_for('adm.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="lnk">Sign out</button></form>
+</nav><main class="main">
+{% with msgs = get_flashed_messages(with_categories=true) %}{% for c, m in msgs %}<div class="flash {{ c }}" role="status">{{ m }}</div>{% endfor %}{% endwith %}
+{% block body %}{% endblock %}
+</main></div>
+{% else %}{% block anon %}{% endblock %}{% endif %}
+</body></html>

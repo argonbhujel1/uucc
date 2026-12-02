@@ -1,0 +1,46 @@
+{% extends 'platform/page.html' %}
+{% set heading = 'Our Team' %}
+{% set intro = 'The people behind UUCC — engineers, designers and operators building reliable digital systems for Nepali businesses.' %}
+{% block page_cta %}
+<div class="cta-row">
+  <a class="btn btn-solid" href="{{ url_for('platform.careers') }}">Join the team</a>
+  <a class="btn btn-line" href="{{ url_for('platform.request_quote') }}">Work with us</a>
+</div>
+{% endblock %}
+{% block page_body %}
+{% if members %}
+<div class="cards team-cards">
+  {% for m in members %}
+  <article class="card team-card">
+    {% if m.photo_id %}
+    <div class="team-photo"><img src="{{ url_for('pub.media', mid=m.photo_id) }}" alt="{{ m.name }}"></div>
+    {% else %}
+    <div class="team-photo team-photo-fallback" aria-hidden="true">
+      <svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#eef2fb"/><circle cx="60" cy="44" r="22" fill="#0b1e45"/><path d="M20 110c8-28 28-42 40-42s32 14 40 42" fill="#0b1e45"/></svg>
+    </div>
+    {% endif %}
+    <h2>{{ m.name }}</h2>
+    <p class="role">{{ m.role }}</p>
+    {% if m.bio %}<p class="muted">{{ m.bio }}</p>{% endif %}
+    <div class="team-links">
+      {% if m.linkedin %}<a href="{{ m.linkedin }}" rel="noopener" target="_blank">LinkedIn</a>{% endif %}
+      {% if m.github %}<a href="{{ m.github }}" rel="noopener" target="_blank">GitHub</a>{% endif %}
+      {% if m.email %}<a href="mailto:{{ m.email }}">Email</a>{% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+  <div class="empty-art" aria-hidden="true">
+    <svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#f6f8fc"/><rect x="40" y="50" width="70" height="90" rx="6" fill="#eef2fb" stroke="#dde3ef"/><rect x="125" y="40" width="70" height="100" rx="6" fill="#eef2fb" stroke="#dde3ef"/><rect x="210" y="55" width="70" height="85" rx="6" fill="#eef2fb" stroke="#dde3ef"/><circle cx="75" cy="75" r="14" fill="#0b1e45"/><circle cx="160" cy="70" r="14" fill="#0b1e45"/><circle cx="245" cy="78" r="14" fill="#0b1e45"/></svg>
+  </div>
+  <h2>Team profiles coming soon</h2>
+  <p class="muted">We are preparing detailed profiles of the UUCC team. Reach out if you would like to collaborate or join us.</p>
+  <div class="cta-row">
+    <a class="btn btn-solid" href="{{ url_for('platform.careers') }}">View open roles</a>
+    <a class="btn btn-line" href="{{ url_for('pub.contact') }}">Contact UUCC</a>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

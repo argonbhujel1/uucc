@@ -1,0 +1,33 @@
+{% extends 'platform/page.html' %}
+{% set heading = 'Careers' %}
+{% set intro = 'Build useful systems with a team focused on reliability, clear delivery and real impact for Nepali organisations.' %}
+{% block page_cta %}
+<div class="cta-row"><a class="btn btn-solid" href="{{ url_for('pub.contact') }}">Send an open application</a></div>
+{% endblock %}
+{% block page_body %}
+{% if jobs %}
+<div class="cards career-cards">
+  {% for j in jobs %}
+  <article class="card career-card">
+    <h2>{{ j.title }}</h2>
+    <p class="role">{{ j.location or 'Remote / Nepal' }} · {{ j.employment_type or 'Full-time' }}</p>
+    {% if j.description %}<div class="prose">{{ j.description|text_html }}</div>{% endif %}
+    {% if j.deadline %}<p class="muted">Apply by {{ j.deadline.strftime('%d %b %Y') }}</p>{% endif %}
+    <a class="btn btn-solid" href="{{ url_for('platform.apply', career_id=j.id) }}">Apply now</a>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+  <div class="empty-art" aria-hidden="true">
+    <svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#f6f8fc"/><rect x="70" y="40" width="180" height="100" rx="8" fill="#eef2fb" stroke="#dde3ef"/><path d="M100 90h120M100 110h80" stroke="#0b1e45" stroke-width="3"/><circle cx="160" cy="55" r="12" fill="#4d8bff"/></svg>
+  </div>
+  <h2>No open positions right now</h2>
+  <p class="muted">We are not actively hiring at the moment. You can still send an open application — we keep strong profiles for future roles in engineering, design and operations.</p>
+  <div class="cta-row">
+    <a class="btn btn-solid" href="{{ url_for('pub.contact') }}">Send open application</a>
+    <a class="btn btn-line" href="{{ url_for('platform.team') }}">Meet the team</a>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

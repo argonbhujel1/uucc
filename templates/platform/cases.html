@@ -1,0 +1,42 @@
+{% extends 'platform/page.html' %}
+{% set heading = 'Case Studies' %}
+{% set intro = 'Selected work where UUCC turned complex requirements into reliable websites, software and network systems.' %}
+{% block page_cta %}
+<div class="cta-row">
+  <a class="btn btn-solid" href="{{ url_for('platform.request_quote') }}">Start a similar project</a>
+  <a class="btn btn-line" href="{{ url_for('pub.projects') }}">All projects</a>
+</div>
+{% endblock %}
+{% block page_body %}
+{% if cases %}
+<div class="case-list">
+  {% for c in cases %}
+  <article class="card case-card">
+    <div class="case-meta">
+      <h2>{{ c.title }}</h2>
+      {% if c.client %}<p class="role">Client: {{ c.client }}</p>{% endif %}
+    </div>
+    <div class="case-grid">
+      <div><h3>Challenge</h3><p>{{ c.challenge }}</p></div>
+      <div><h3>Solution</h3><p>{{ c.solution }}</p></div>
+      <div><h3>Outcome</h3><p>{{ c.outcome }}</p></div>
+    </div>
+    {% if c.stack %}<p class="stack"><strong>Stack:</strong> {{ c.stack }}</p>{% endif %}
+    {% if c.project_url %}<a class="textlink" href="{{ c.project_url }}" rel="noopener" target="_blank">View project</a>{% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+  <div class="empty-art" aria-hidden="true">
+    <svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#f6f8fc"/><rect x="30" y="40" width="120" height="80" fill="#eef2fb" stroke="#dde3ef"/><rect x="170" y="40" width="120" height="80" fill="#eef2fb" stroke="#dde3ef"/><path d="M50 130h80M190 130h80" stroke="#0b1e45" stroke-width="3"/><circle cx="90" cy="80" r="18" fill="#0b1e45"/><rect x="210" y="65" width="40" height="30" fill="#4d8bff"/></svg>
+  </div>
+  <h2>Case studies in progress</h2>
+  <p class="muted">Detailed write-ups of recent client work will appear here. Browse projects for an overview of completed deliveries.</p>
+  <div class="cta-row">
+    <a class="btn btn-solid" href="{{ url_for('pub.projects') }}">View projects</a>
+    <a class="btn btn-line" href="{{ url_for('platform.request_quote') }}">Request a quote</a>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

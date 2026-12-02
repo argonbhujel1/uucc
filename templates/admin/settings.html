@@ -1,0 +1,12 @@
+{% extends "admin/base.html" %}{% block title %}{{ group[1] }}{% endblock %}
+{% block body %}<h2>{{ group[1] }}</h2>
+<div class="tabs">{% for g in groups %}<a href="{{ url_for('adm.settings', group=g[0]) }}" class="{{ 'on' if g[0]==group[0] }}">{{ g[1] }}</a>{% endfor %}</div>
+<form method="post" class="card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% for f in group[2] %}{% set k = f.key %}
+<div class="field {{ 'check' if f.type=='bool' }}">
+{% if f.type=='bool' %}<label><input type="checkbox" name="{{ k }}" value="1" {{ 'checked' if values[k] in (True,'1') }}> {{ f.label }}</label>
+{% else %}<label for="{{ k }}">{{ f.label }}{% if f.required %} *{% endif %}</label>
+{% if f.type in ('textarea','lines') %}<textarea id="{{ k }}" name="{{ k }}" class="{{ 'lines' if f.type=='lines' }}" maxlength="{{ f.maxlen }}">{{ values[k] }}</textarea>
+{% else %}<input id="{{ k }}" type="{{ 'url' if f.type=='url' else 'email' if f.type=='email' else 'text' }}" name="{{ k }}" value="{{ values[k] }}" maxlength="{{ f.maxlen }}">{% endif %}{% endif %}
+{% if f.help %}<p class="help">{{ f.help }}</p>{% endif %}{% if errors[k] %}<p class="err">{{ errors[k] }}</p>{% endif %}</div>{% endfor %}
+<button class="btn">Save changes</button></form>{% endblock %}

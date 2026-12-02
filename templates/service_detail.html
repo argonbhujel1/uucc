@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head"><div class="wrap">
+  <p class="crumb"><a href="{{ url_for('pub.services') }}">Services</a></p>
+  <h1>{{ service.title }}</h1><p class="lead">{{ service.summary }}</p>
+</div></section>
+<section class="block"><div class="wrap split">
+  <div class="split-head"><span class="big-ic">{{ icon(service.icon, 44) }}</span></div>
+  <div class="split-body">
+    <div class="prose big">{{ service.body|text_html }}</div>
+    {% if service.features %}<h3 class="sub">What is included</h3><ul class="checks">{% for f in service.features|lines %}<li>{{ icon('check', 18) }}{{ f }}</li>{% endfor %}</ul>{% endif %}
+    <div class="cta-row"><a class="btn btn-solid" href="{{ url_for('pub.contact') }}">Discuss this service</a></div>
+  </div>
+</div></section>
+<section class="block alt"><div class="wrap"><div class="sec-head"><h2>Other services</h2></div>
+  <ul class="svc-list compact">{% for sv in others %}<li><a href="{{ url_for('pub.service', slug=sv.slug) }}"><span class="svc-ic">{{ icon(sv.icon, 22) }}</span><span class="svc-t">{{ sv.title }}</span><span class="svc-go">{{ icon('arrow', 20) }}</span></a></li>{% endfor %}</ul>
+</div></section>
+{% endblock %}

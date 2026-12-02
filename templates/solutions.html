@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head"><div class="wrap"><h1>Solutions</h1><p class="lead">{{ site.solutions_intro }}</p></div></section>
+<section class="block"><div class="wrap">
+  <div class="sol-grid">{% for t, d in site.solutions_items|pairs %}<div class="sol"><h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
+  <div class="cta-band"><h2>Not sure which fits?</h2><a class="btn btn-solid" href="{{ url_for('pub.contact') }}">Talk to us</a></div>
+</div></section>
+{% endblock %}

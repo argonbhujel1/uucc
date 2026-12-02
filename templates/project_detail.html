@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head"><div class="wrap"><p class="crumb"><a href="{{ url_for('pub.projects') }}">Projects</a></p><h1>{{ project.title }}</h1><p class="lead">{{ project.summary }}</p></div></section>
+<section class="block"><div class="wrap split">
+  <div class="split-head">
+    {% if project.stack %}<h3>Technology</h3><ul class="tags">{% for t in project.stack.split(',') if t.strip() %}<li>{{ t.strip() }}</li>{% endfor %}</ul>{% endif %}
+    {% if project.url %}<p><a class="btn btn-line" href="{{ project.url }}" target="_blank" rel="noopener">Visit project</a></p>{% endif %}
+  </div>
+  <div class="split-body">
+    {% if project.image %}<img class="proj-hero" src="{{ url_for('pub.media', mid=project.image.id) }}" alt="{{ project.image.alt or project.title }}" decoding="async"{% if project.image.width %} width="{{ project.image.width }}" height="{{ project.image.height }}"{% endif %}>{% endif %}
+    <div class="prose big">{{ project.body|text_html }}</div>
+  </div>
+</div></section>
+{% endblock %}

@@ -1,0 +1,1 @@
+{% extends 'platform/page.html' %}{% set heading=post.title %}{% block page_body %}<p>{{ post.summary }}</p><article>{{ post.body|text_html }}</article><a href="{{ url_for('platform.insights') }}">All insights</a>{% endblock %}

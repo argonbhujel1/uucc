@@ -1,0 +1,17 @@
+{% if projects %}
+<div class="proj-grid">
+  {% for p in projects %}
+  <article class="proj">
+    <a class="proj-img" href="{{ url_for('pub.project', slug=p.slug) }}" tabindex="-1" aria-hidden="true">
+      {% if p.image %}<img src="{{ url_for('pub.media', mid=p.image.id) }}" alt="" loading="lazy" decoding="async"{% if p.image.width %} width="{{ p.image.width }}" height="{{ p.image.height }}"{% endif %}>{% else %}<span class="ph">{{ icon('layers', 40) }}</span>{% endif %}
+    </a>
+    <h3><a href="{{ url_for('pub.project', slug=p.slug) }}">{{ p.title }}</a></h3>
+    <p>{{ p.summary }}</p>
+    {% if p.stack %}<ul class="tags">{% for t in p.stack.split(',') if t.strip() %}<li>{{ t.strip() }}</li>{% endfor %}</ul>{% endif %}
+    {% if p.url %}<a class="textlink" href="{{ p.url }}" target="_blank" rel="noopener">Visit project</a>{% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<p class="empty">Our project showcase is being prepared. Check back soon, or <a href="{{ url_for('pub.contact') }}">contact us</a> to discuss your project.</p>
+{% endif %}

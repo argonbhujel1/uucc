@@ -1,0 +1,8 @@
+{% extends "admin/base.html" %}{% block title %}Media{% endblock %}
+{% block body %}<h2>Media library</h2>
+<form method="post" enctype="multipart/form-data" class="card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="field"><label for="files">Upload images</label><input id="files" type="file" name="files" multiple accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"><p class="help">PNG, JPG, WebP, GIF or SVG, up to 4 MB total per upload. Raster images are resized to max 1600px and converted to WebP.</p></div>
+<div class="field"><label for="alt">Alt text</label><input id="alt" type="text" name="alt" maxlength="200"></div><button class="btn">Upload</button></form>
+<div class="thumbs">{% for m in items %}<figure><img src="{{ url_for('pub.media', mid=m.id) }}" alt="{{ m.alt }}" loading="lazy"><figcaption>#{{ m.id }} {{ m.filename }}<br>{{ (m.size/1024)|round|int }} KB</figcaption>
+<form method="post" action="{{ url_for('adm.media_delete', id=m.id) }}" onsubmit="return confirm('Delete this file?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn danger">Delete</button></form></figure>
+{% else %}<p>No files yet.</p>{% endfor %}</div>{% endblock %}

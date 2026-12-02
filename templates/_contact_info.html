@@ -1,0 +1,7 @@
+<ul class="cinfo">
+  {% if site.contact_email %}<li>{{ icon('mail', 20) }}<a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></li>{% endif %}
+  {% if site.contact_phone %}<li>{{ icon('phone', 20) }}<a href="tel:{{ site.contact_phone|replace(' ','') }}">{{ site.contact_phone }}</a></li>{% endif %}
+  {% if site.contact_address %}<li>{{ icon('pin', 20) }}<span>{{ site.contact_address }}</span></li>{% endif %}
+  {% if site.contact_hours %}<li>{{ icon('clock', 20) }}<span>{{ site.contact_hours }}</span></li>{% endif %}
+  {% if wa_link %}<li>{{ icon('chat', 20) }}<a href="{{ wa_link }}" target="_blank" rel="noopener">WhatsApp</a></li>{% endif %}
+</ul>

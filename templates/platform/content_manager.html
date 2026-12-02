@@ -1,0 +1,53 @@
+{% extends 'admin/base.html' %}
+{% block title %}Manage {{ kind }}{% endblock %}
+{% block body %}
+<h2>Manage {{ kind|replace('-',' ')|title }}</h2>
+<p class="muted">Add entries here. Published items appear on the public site under Explore.</p>
+
+<form method="post" enctype="multipart/form-data" class="card" style="max-width:640px;margin-bottom:2rem">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% for f in fields %}
+  <label style="display:block;margin-bottom:.9rem;font-weight:600">
+    {{ f|replace('_',' ')|title }}{% if f in ['name','role','title','question','answer','client_name','quote','body'] %} *{% endif %}
+    {% if f in ['bio','challenge','solution','outcome','quote','answer','description','features','body','summary'] %}
+    <textarea name="{{ f }}" rows="4" style="display:block;width:100%;margin-top:.35rem"></textarea>
+    {% else %}
+    <input name="{{ f }}" {% if f in ['rating','position'] %}type="number"{% endif %} style="display:block;width:100%;margin-top:.35rem;padding:.5rem">
+    {% endif %}
+  </label>
+  {% endfor %}
+  {% if kind == 'team' %}
+  <label style="display:block;margin-bottom:.9rem;font-weight:600">
+    Photo
+    <input type="file" name="photo" accept="image/png,image/jpeg,image/webp,image/gif" style="display:block;width:100%;margin-top:.35rem">
+  </label>
+  {% endif %}
+  <button class="btn" type="submit">Publish</button>
+</form>
+
+<h3>Existing entries</h3>
+<table>
+  <tr><th>Title</th><th>Status</th><th></th></tr>
+  {% for r in rows %}
+  <tr>
+    <td>
+      {% if kind == 'team' and r.photo_id %}
+      <img src="{{ url_for('pub.media', mid=r.photo_id) }}" alt="" style="width:36px;height:36px;object-fit:cover;vertical-align:middle;margin-right:8px;border:1px solid #dde3ef">
+      {% endif %}
+      {{ r.title if r.title is defined else (r.name if r.name is defined else (r.question if r.question is defined else (r.client_name if r.client_name is defined else 'Entry #' ~ r.id))) }}
+    </td>
+    <td>{{ 'Published' if r.published else 'Draft' }}</td>
+    <td>
+      <a href="{{ url_for('platform.content_edit', kind=kind, item_id=r.id) }}">Edit</a>
+      ·
+      <form method="post" action="{{ url_for('platform.content_delete', kind=kind, item_id=r.id) }}" style="display:inline" onsubmit="return confirm('Delete permanently?')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="lnk" style="color:#b00;background:none;border:0;cursor:pointer;padding:0">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="3">No entries yet. Use the form above to add the first one.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

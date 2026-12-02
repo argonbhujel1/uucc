@@ -1,0 +1,8 @@
+{% extends "admin/base.html" %}{% block title %}{{ cfg.many }}{% endblock %}
+{% block body %}<h2>{{ cfg.many }}</h2><p><a class="btn" href="{{ url_for('adm.%s_new' % res) }}">Add {{ cfg.one|lower }}</a></p>
+<table><tr>{% for l, a in cfg.cols %}<th>{{ l }}</th>{% endfor %}<th>Status</th><th></th></tr>
+{% for r in rows %}<tr>{% for l, a in cfg.cols %}<td>{{ r|attr(a) }}</td>{% endfor %}
+<td>{% if r.published is defined %}<span class="badge {{ '' if r.published else 'off' }}">{{ 'Published' if r.published else 'Draft' }}</span>{% elif r.confirmed is defined %}<span class="badge {{ '' if r.confirmed else 'off' }}">{{ 'Confirmed' if r.confirmed else 'Unconfirmed (hidden)' }}</span>{% endif %}</td>
+<td><a href="{{ url_for('adm.%s_edit' % res, id=r.id) }}">Edit</a>
+<form method="post" action="{{ url_for('adm.%s_delete' % res, id=r.id) }}" style="display:inline" onsubmit="return confirm('Delete permanently?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn danger" style="padding:.2rem .6rem">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="{{ cfg.cols|length + 2 }}">Nothing here yet.</td></tr>{% endfor %}</table>{% endblock %}

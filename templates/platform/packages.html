@@ -1,0 +1,40 @@
+{% extends 'platform/page.html' %}
+{% set heading = 'Service Packages' %}
+{% set intro = 'Structured engagement options for websites, software, networks and ongoing support — sized for startups through established organisations.' %}
+{% block page_cta %}
+<div class="cta-row">
+  <a class="btn btn-solid" href="{{ url_for('platform.request_quote') }}">Request a custom quote</a>
+  <a class="btn btn-line" href="{{ url_for('pub.services') }}">All services</a>
+</div>
+{% endblock %}
+{% block page_body %}
+{% if packages %}
+<div class="cards package-cards">
+  {% for p in packages %}
+  <article class="card package-card">
+    <h2>{{ p.name }}</h2>
+    <p class="price">{{ p.price or 'Custom' }}</p>
+    {% if p.description %}<p class="muted">{{ p.description }}</p>{% endif %}
+    {% if p.features %}
+    <ul class="pkg-features">
+      {% for x in p.features.splitlines() if x.strip() %}<li>{{ x.strip() }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    <a class="btn btn-solid" href="{{ url_for('platform.request_quote') }}?service={{ p.name|urlencode }}">{{ p.cta_label or 'Request a quote' }}</a>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+  <div class="empty-art" aria-hidden="true">
+    <svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#f6f8fc"/><rect x="25" y="45" width="85" height="110" rx="8" fill="#eef2fb" stroke="#dde3ef"/><rect x="118" y="30" width="85" height="125" rx="8" fill="#fff" stroke="#0b1e45" stroke-width="2"/><rect x="210" y="50" width="85" height="105" rx="8" fill="#eef2fb" stroke="#dde3ef"/><rect x="135" y="55" width="50" height="10" rx="2" fill="#0b1e45"/><rect x="135" y="75" width="40" height="8" rx="2" fill="#4d8bff"/></svg>
+  </div>
+  <h2>Packages being finalised</h2>
+  <p class="muted">Standard packages for website builds, software systems and support retainers will be listed here. Until then, request a tailored quote for your scope.</p>
+  <div class="cta-row">
+    <a class="btn btn-solid" href="{{ url_for('platform.request_quote') }}">Request a quote</a>
+    <a class="btn btn-line" href="{{ url_for('pub.services') }}">Browse services</a>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

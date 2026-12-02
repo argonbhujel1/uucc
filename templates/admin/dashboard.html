@@ -1,0 +1,13 @@
+{% extends "admin/base.html" %}{% block title %}Dashboard{% endblock %}
+{% block body %}<h2>Dashboard</h2>
+<div class="grid">
+<a class="stat" href="{{ url_for('adm.messages') }}"><b>{{ counts.unread }}</b>Unread messages</a>
+<a class="stat" href="{{ url_for('adm.services_list') }}"><b>{{ counts.services }}</b>Services</a>
+<a class="stat" href="{{ url_for('adm.projects_list') }}"><b>{{ counts.projects }}</b>Projects</a>
+<a class="stat" href="{{ url_for('adm.partners_list') }}"><b>{{ counts.partners }}</b>Partners</a>
+<a class="stat" href="{{ url_for('adm.media_list') }}"><b>{{ counts.media }}</b>Media files</a></div>
+{% if todo %}<div class="card"><strong>Information still to add</strong><ul class="todo">{% for t in todo %}<li>{{ t }}</li>{% endfor %}</ul></div>{% endif %}
+<h3>Recent messages</h3>
+<table><tr><th>From</th><th>Subject</th><th>Received</th></tr>
+{% for m in recent %}<tr class="{{ '' if m.is_read else 'unread' }}"><td>{{ m.name }}</td><td><a href="{{ url_for('adm.message', id=m.id) }}">{{ m.subject }}</a></td><td>{{ m.created_at.strftime('%Y-%m-%d %H:%M') }} UTC</td></tr>
+{% else %}<tr><td colspan="3">No messages yet.</td></tr>{% endfor %}</table>{% endblock %}

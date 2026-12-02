@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}{% block title %}{{ cfg.one }}{% endblock %}
+{% block body %}<h2>{{ 'Edit' if obj else 'New' }} {{ cfg.one|lower }}</h2>
+<form method="post" enctype="multipart/form-data" class="card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% for f in cfg.fields %}{% set n = f.name %}
+<div class="field {{ 'check' if f.type=='bool' }}">
+{% if f.type=='bool' %}<label><input type="checkbox" name="{{ n }}" {{ 'checked' if values[n] }}> {{ f.label }}</label>
+{% else %}<label for="{{ n }}">{{ f.label }}{% if f.required %} *{% endif %}</label>
+{% if f.type=='textarea' %}<textarea id="{{ n }}" name="{{ n }}" maxlength="{{ f.maxlen }}">{{ values[n] or '' }}</textarea>
+{% elif f.type=='select' %}<select id="{{ n }}" name="{{ n }}">{% for i in icons %}<option value="{{ i }}" {{ 'selected' if values[n]==i }}>{{ i }}</option>{% endfor %}</select>
+{% elif f.type=='image' %}<select id="{{ n }}" name="{{ n }}"><option value="">None</option>{% for m in media %}<option value="{{ m.id }}" {{ 'selected' if values[n]|string==m.id|string }}>{{ m.filename }} (#{{ m.id }})</option>{% endfor %}</select>
+<p class="help">Or upload a new image:</p><input type="file" name="{{ n }}_file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml">
+{% elif f.type=='int' %}<input id="{{ n }}" type="number" name="{{ n }}" value="{{ values[n] if values[n] is not none else 0 }}">
+{% else %}<input id="{{ n }}" type="{{ 'url' if f.type=='url' else 'text' }}" name="{{ n }}" value="{{ values[n] or '' }}" maxlength="{{ f.maxlen }}">{% endif %}{% endif %}
+{% if f.help %}<p class="help">{{ f.help }}</p>{% endif %}{% if errors[n] %}<p class="err">{{ errors[n] }}</p>{% endif %}</div>{% endfor %}
+<button class="btn">Save</button> <a class="btn line" href="{{ url_for('adm.%s_list' % res) }}">Cancel</a></form>{% endblock %}
