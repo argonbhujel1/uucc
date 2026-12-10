@@ -56,7 +56,7 @@ export default function App() {
     <header className="header">
       <a className="brand" href="#top" aria-label="UUCC home"><span className="brand-mark">U<span>.</span></span><span className="brand-name">UUCC<small>UNIVERSAL UTILITY & COMPUTING COMPANY</small></span></a>
       <nav><a href="#approach">Approach</a><a href="#services">Capabilities</a><a href="#about">About</a></nav>
-      <a className="header-cta" href="/contact/">Start a conversation <span>↗</span></a>
+      <a className="header-cta" href="#contact">Start a conversation <span>↗</span></a>
     </header>
 
     <main id="top">
@@ -66,7 +66,7 @@ export default function App() {
           <motion.p className="eyebrow" initial="hidden" animate="visible" variants={reveal}><i /> TECHNOLOGY · SYSTEMS · DIGITAL PRODUCTS</motion.p>
           <motion.h1 initial="hidden" animate="visible" variants={reveal} transition={{delay:.08}}>Technology,<br/><em>made useful.</em></motion.h1>
           <motion.p className="hero-lead" initial="hidden" animate="visible" variants={reveal} transition={{delay:.16}}>We turn complex technology into clear, dependable tools — from digital products and software to the infrastructure behind them.</motion.p>
-          <motion.div className="hero-actions" initial="hidden" animate="visible" variants={reveal} transition={{delay:.24}}><a className="button button-primary" href="/services/">Explore what we do <span>↗</span></a><a className="text-link" href="#about">Get to know UUCC <span>↓</span></a></motion.div>
+          <motion.div className="hero-actions" initial="hidden" animate="visible" variants={reveal} transition={{delay:.24}}><a className="button button-primary" href="#services">Explore what we do <span>↗</span></a><a className="text-link" href="#about">Get to know UUCC <span>↓</span></a></motion.div>
           <div className="hero-foot"><span>INDEPENDENT TECHNOLOGY COMPANY</span><span>BUILD WITH CLARITY <b>✳</b></span></div>
         </div>
         <motion.div className="hero-art" initial={{opacity:0,scale:.92}} animate={{opacity:1,scale:1}} transition={{duration:1.1,delay:.2}}>
@@ -80,7 +80,7 @@ export default function App() {
 
       <section className="intro section-wrap" id="about">
         <motion.div className="section-index" variants={reveal} initial="hidden" whileInView="visible" viewport={{once:true}}><span>01 / THE COMPANY</span><div className="index-line"/></motion.div>
-        <div className="intro-content"><motion.p className="eyebrow" variants={reveal} initial="hidden" whileInView="visible" viewport={{once:true}}>A PRACTICAL TECHNOLOGY PARTNER</motion.p><motion.h2 variants={reveal} initial="hidden" whileInView="visible" viewport={{once:true}}>Good technology should make things <em>simpler.</em></motion.h2><motion.div className="intro-bottom" variants={reveal} initial="hidden" whileInView="visible" viewport={{once:true}}><p>UUCC is a technology company focused on building useful digital experiences, dependable systems and practical solutions. We bring software, infrastructure and design together to help people and organisations move forward.</p><a className="round-link" href="/about/" aria-label="Read about UUCC">↗</a></motion.div></div>
+        <div className="intro-content"><motion.p className="eyebrow" variants={reveal} initial="hidden" whileInView="visible" viewport={{once:true}}>A PRACTICAL TECHNOLOGY PARTNER</motion.p><motion.h2 variants={reveal} initial="hidden" whileInView="visible" viewport={{once:true}}>Good technology should make things <em>simpler.</em></motion.h2><motion.div className="intro-bottom" variants={reveal} initial="hidden" whileInView="visible" viewport={{once:true}}><p>UUCC is a technology company focused on building useful digital experiences, dependable systems and practical solutions. We bring software, infrastructure and design together to help people and organisations move forward.</p><a className="round-link" href="#about" aria-label="Read about UUCC">↗</a></motion.div></div>
       </section>
 
       <section className="services-section" id="services"><div className="section-wrap">
@@ -92,6 +92,6 @@ export default function App() {
 
       <section className="contact-band"><div className="section-wrap contact-inner"><p className="eyebrow">HAVE A CHALLENGE IN MIND?</p><h2>Let's make technology<br/><em>work for you.</em></h2><a className="button button-light" href="/contact/">Talk to our team <span>↗</span></a></div><div className="contact-orbit" aria-hidden="true"/></section>
     </main>
-    <footer className="footer"><div className="footer-main"><a className="brand" href="#top"><span className="brand-mark">U<span>.</span></span><span className="brand-name">UUCC<small>UNIVERSAL UTILITY & COMPUTING COMPANY</small></span></a><p>Practical technology services,<br/>digital infrastructure and software.</p><a className="footer-contact" href="mailto:hello@uucc.org.np">hello@uucc.org.np ↗</a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} UUCC. ALL RIGHTS RESERVED.</span><span>BUILT WITH PURPOSE <b>✳</b></span><a href="/admin/">ADMIN</a></div></footer>
+    <footer className="footer"><div className="footer-main"><a className="brand" href="#top"><span className="brand-mark">U<span>.</span></span><span className="brand-name">UUCC<small>UNIVERSAL UTILITY & COMPUTING COMPANY</small></span></a><p>Practical technology services,<br/>digital infrastructure and software.</p><a className="footer-contact" href="mailto:hello@uucc.org.np">hello@uucc.org.np ↗</a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} UUCC. ALL RIGHTS RESERVED.</span><span>BUILT WITH PURPOSE <b>✳</b></span><a href="https://admin.uucc.org.np/">ADMIN</a></div></footer>
   </div>;
 }
