@@ -4,11 +4,28 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
-const port = Number(process.env.PORT || 3000);
-const dist = path.join(__dirname, "static", "react");
+const publicDir = path.join(__dirname, "public");
 
 app.disable("x-powered-by");
-app.get("/api/health", (_req, res) => res.json({ status: "ok", service: "uucc-node" }));
-app.use(express.static(dist, { index: false, maxAge: "1y", immutable: true }));
-app.use((_req, res) => res.sendFile(path.join(dist, "index.html")));
-app.listen(port, () => console.log(`UUCC public experience listening on :${port}`));
+app.disable("etag");
+app.use(express.json({ limit: "32kb" }));
+
+app.get("/api/health", (_req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.status(200).json({ status: "ok", service: "uucc-public-api" });
+});
+
+app.get("/api/status", (_req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.status(200).json({
+    name: "Universal Utility & Computing Company",
+    status: "operational",
+  });
+});
+
+app.get("/{*splat}", (_req, res) => {
+  res.set("Cache-Control", "no-cache");
+  res.sendFile(path.join(publicDir, "index.html"));
+});
+
+export default app;
