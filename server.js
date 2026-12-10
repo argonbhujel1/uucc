@@ -9,6 +9,7 @@ const publicDir = path.join(__dirname, "public");
 app.disable("x-powered-by");
 app.disable("etag");
 app.use(express.json({ limit: "32kb" }));
+app.use(express.static(publicDir, { index: false, maxAge: "1y", immutable: true }));
 
 app.get("/api/health", (_req, res) => {
   res.set("Cache-Control", "no-store");
@@ -22,6 +23,8 @@ app.get("/api/status", (_req, res) => {
     status: "operational",
   });
 });
+
+app.use("/api", (_req, res) => res.status(404).json({ error: "API route not found" }));
 
 app.get("/{*splat}", (_req, res) => {
   res.set("Cache-Control", "no-cache");
