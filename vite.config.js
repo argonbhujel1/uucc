@@ -4,6 +4,12 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   plugins: [react()],
   root: "frontend",
-  build: { outDir: "../static/react", emptyOutDir: true, assetsDir: "assets" },
+  base: "/",
+  build: {
+    outDir: "../public",
+    emptyOutDir: true,
+    assetsDir: "assets",
+    sourcemap: false,
+  },
   server: { port: 5173 },
 });
