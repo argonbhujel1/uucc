@@ -56,7 +56,7 @@ export default function App() {
     <header className="header">
       <a className="brand" href="#top" aria-label="UUCC home"><span className="brand-mark">U<span>.</span></span><span className="brand-name">UUCC<small>UNIVERSAL UTILITY & COMPUTING COMPANY</small></span></a>
       <nav><a href="#approach">Approach</a><a href="#services">Capabilities</a><a href="#about">About</a></nav>
-      <a className="header-cta" href="#contact">Start a conversation <span>↗</span></a>
+      <a className="header-cta" href="mailto:hello@uucc.org.np?subject=Project%20enquiry%20for%20UUCC">Start a conversation <span>↗</span></a>
     </header>
 
     <main id="top">
