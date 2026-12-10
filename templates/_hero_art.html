@@ -1,26 +1,18 @@
-<svg class="hero-art" viewBox="0 0 560 520" role="img" aria-label="Diagram: ideas on the left connect through UUCC to finished systems on the right">
-  <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#dfe5f1" stroke-width="1"/></pattern></defs>
-  <rect width="560" height="520" fill="url(#grid)"/>
-  <rect x="188" y="176" width="184" height="168" fill="none" stroke="#2f6bff" stroke-width="1" stroke-dasharray="4 6"/>
-  <g class="wires" fill="none" stroke="#9fb0cf" stroke-width="1.5">
-    <path d="M80 120H150V235H210"/><path d="M80 260H210"/><path d="M80 400H150V285H210"/>
-    <path d="M350 235H410V120H480"/><path d="M350 260H480"/><path d="M350 285H410V400H480"/>
-  </g>
-  <g class="wires flow" fill="none" stroke="#2f6bff" stroke-width="2">
-    <path d="M80 120H150V235H210"/><path d="M80 260H210"/><path d="M80 400H150V285H210"/>
-    <path d="M350 235H410V120H480"/><path d="M350 260H480"/><path d="M350 285H410V400H480"/>
-  </g>
-  <g fill="#fff" stroke="#0b1e45" stroke-width="1.5">
-    <rect x="40" y="100" width="40" height="40"/><rect x="40" y="240" width="40" height="40"/><rect x="40" y="380" width="40" height="40"/>
-  </g>
-  <g fill="#0b1e45"><rect x="480" y="100" width="40" height="40"/><rect x="480" y="240" width="40" height="40"/><rect x="480" y="380" width="40" height="40"/></g>
-  <g fill="#fff" stroke="#fff" stroke-width="1.5"><path d="M492 116h16M492 124h10" fill="none"/><path d="M492 256l6 8 10-12" fill="none"/><circle cx="500" cy="400" r="6" fill="none"/></g>
-  <g fill="#0b1e45"><circle cx="60" cy="120" r="5"/><path d="M50 260h20M50 255h12M50 265h16" stroke="#0b1e45" stroke-width="2" fill="none"/><path d="M52 400l8-10 8 10z"/></g>
-  <rect x="210" y="200" width="140" height="120" fill="#0b1e45"/>
-  <path d="M255 232v26a25 25 0 0 0 50 0v-26" stroke="#fff" stroke-width="5" fill="none"/>
-  <rect x="297" y="226" width="12" height="12" fill="#4d8bff"/>
-  <g class="lbl" font-family="Public Sans, sans-serif" font-size="13" fill="#5a6781">
-    <text x="40" y="160">Concept</text><text x="40" y="300">Design</text><text x="40" y="440">Plan</text>
-    <text x="480" y="160">Web</text><text x="480" y="300">Software</text><text x="480" y="440">Networks</text>
-  </g>
+<svg class="hero-art" viewBox="0 0 620 560" role="img" aria-label="Dimensional digital network surrounding the UUCC core">
+<defs>
+<linearGradient id="uCore" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5e9cff"/><stop offset=".55" stop-color="#315eea"/><stop offset="1" stop-color="#8c7bff"/></linearGradient>
+<linearGradient id="uGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b6d7ff" stop-opacity=".32"/><stop offset="1" stop-color="#6c91ff" stop-opacity=".04"/></linearGradient>
+<radialGradient id="uGlow"><stop stop-color="#65baff" stop-opacity=".55"/><stop offset="1" stop-color="#3978ff" stop-opacity="0"/></radialGradient>
+<filter id="uBlur"><feGaussianBlur stdDeviation="20"/></filter><filter id="uShadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity=".38"/></filter>
+</defs>
+<circle cx="310" cy="275" r="210" fill="url(#uGlow)" filter="url(#uBlur)"/>
+<g class="orbit" fill="none" stroke="#8cb8ff" stroke-opacity=".35"><ellipse cx="310" cy="275" rx="246" ry="105" transform="rotate(-28 310 275)" stroke-width="1.4"/><ellipse cx="310" cy="275" rx="246" ry="105" transform="rotate(42 310 275)" stroke-width="1.2" stroke-dasharray="3 12"/><ellipse cx="310" cy="275" rx="180" ry="245" transform="rotate(64 310 275)" stroke-opacity=".18"/></g>
+<g fill="none" stroke="#76b5ff" stroke-opacity=".6" stroke-width="1.5"><path class="dash" d="M310 275 112 145 82 145M310 275 510 130 540 130M310 275 520 420 550 420M310 275 115 430 80 430"/><path d="M310 275 310 65M310 275 310 500" stroke-opacity=".18"/></g>
+<g class="float-a" filter="url(#uShadow)"><rect x="38" y="105" width="112" height="82" rx="18" fill="#10264b" stroke="#75aaff" stroke-opacity=".65"/><rect x="52" y="120" width="32" height="32" rx="10" fill="#244f9b"/><path d="M60 137h16M68 129v16" stroke="#b9d7ff" stroke-width="2" stroke-linecap="round"/><rect x="94" y="125" width="42" height="5" rx="3" fill="#d6e7ff"/><rect x="94" y="138" width="30" height="4" rx="2" fill="#7194c8"/></g>
+<g class="float-b" filter="url(#uShadow)"><rect x="470" y="84" width="112" height="82" rx="18" fill="#10264b" stroke="#75aaff" stroke-opacity=".65"/><rect x="484" y="99" width="32" height="32" rx="10" fill="#244f9b"/><path d="M491 116h18M494 110l-3 6 3 6M505 110l3 6-3 6" stroke="#b9d7ff" stroke-width="1.7" fill="none"/><rect x="526" y="104" width="42" height="5" rx="3" fill="#d6e7ff"/><rect x="526" y="117" width="30" height="4" rx="2" fill="#7194c8"/></g>
+<g class="float-c" filter="url(#uShadow)"><rect x="465" y="386" width="116" height="82" rx="18" fill="#10264b" stroke="#75aaff" stroke-opacity=".65"/><rect x="479" y="401" width="32" height="32" rx="10" fill="#244f9b"/><circle cx="495" cy="417" r="8" fill="none" stroke="#b9d7ff" stroke-width="2"/><path d="M495 409v16M487 417h16" stroke="#b9d7ff"/><rect x="521" y="406" width="44" height="5" rx="3" fill="#d6e7ff"/><rect x="521" y="419" width="29" height="4" rx="2" fill="#7194c8"/></g>
+<g class="float-a" filter="url(#uShadow)"><rect x="36" y="389" width="116" height="82" rx="18" fill="#10264b" stroke="#75aaff" stroke-opacity=".65"/><rect x="50" y="404" width="32" height="32" rx="10" fill="#244f9b"/><path d="M57 427v-11l9-6 9 6v11M62 427v-7h8v7" fill="none" stroke="#b9d7ff" stroke-width="1.8"/><rect x="92" y="409" width="44" height="5" rx="3" fill="#d6e7ff"/><rect x="92" y="422" width="30" height="4" rx="2" fill="#7194c8"/></g>
+<g filter="url(#uShadow)"><path d="M310 150 420 212v126l-110 64-110-64V212z" fill="url(#uGlass)" stroke="#9bc6ff" stroke-opacity=".8" stroke-width="1.5"/><path d="M310 150v128l110-66M310 278l-110-66M310 278v124" fill="none" stroke="#8fc0ff" stroke-opacity=".42"/><path d="m310 184 79 45v92l-79 46-79-46v-92z" fill="url(#uCore)" stroke="#c7e5ff" stroke-width="1.5"/><path d="M280 226v53a30 30 0 0 0 60 0v-53" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><rect x="329" y="216" width="17" height="17" rx="4" fill="#8beaff"/><text x="310" y="345" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="3">UUCC CORE</text></g>
+<g class="pulse"><circle cx="310" cy="275" r="5" fill="#c8edff"/><circle cx="310" cy="275" r="16" fill="none" stroke="#8edbff" stroke-opacity=".65"/></g>
+<g fill="#a9caff" font-family="Arial,sans-serif" font-size="11" letter-spacing="1.8" opacity=".8"><text x="34" y="218">IDEAS</text><text x="490" y="195">SYSTEMS</text><text x="465" y="492">NETWORKS</text><text x="37" y="493">DESIGN</text></g>
 </svg>
