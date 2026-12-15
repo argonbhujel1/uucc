@@ -3,7 +3,7 @@ from xml.sax.saxutils import escape as xesc
 from flask import Blueprint, render_template, request, redirect, url_for, flash, abort, Response, current_app
 from datetime import datetime, timedelta
 from extensions import db
-from models import Service, Project, Partner, ContactMessage, SEOSetting, Media, now
+from models import Service, Project, Partner, TeamMember, ContactMessage, SEOSetting, Media, now
 from utils import get_settings, client_ip, send_contact_email
 
 bp = Blueprint("pub", __name__)
@@ -38,6 +38,7 @@ def index():
     return page("index.html", "home", services=published(Service).all(),
                 projects=published(Project).limit(3).all(),
                 partners=Partner.query.filter_by(confirmed=True).order_by(Partner.position).all(),
+                members=TeamMember.query.filter_by(published=True).order_by(TeamMember.position, TeamMember.id).all(),
                 form={}, errors={})
 
 
