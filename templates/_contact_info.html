@@ -1,5 +1,9 @@
 <ul class="cinfo">
-  {% if site.contact_email %}<li>{{ icon('mail', 20) }}<a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></li>{% endif %}
+  <li class="cinfo-email">{{ icon('mail', 20) }}<div><span class="cinfo-label">Founder</span><a href="mailto:argon@uucc.org.np">argon@uucc.org.np</a></div></li>
+  <li class="cinfo-email">{{ icon('mail', 20) }}<div><span class="cinfo-label">General enquiries</span><a href="mailto:hello@uucc.org.np">hello@uucc.org.np</a></div></li>
+  <li class="cinfo-email">{{ icon('mail', 20) }}<div><span class="cinfo-label">Sales</span><a href="mailto:sales@uucc.org.np">sales@uucc.org.np</a></div></li>
+  <li class="cinfo-email">{{ icon('mail', 20) }}<div><span class="cinfo-label">Technical support</span><a href="mailto:support@uucc.org.np">support@uucc.org.np</a></div></li>
+  <li class="cinfo-email">{{ icon('mail', 20) }}<div><span class="cinfo-label">Careers</span><a href="mailto:careers@uucc.org.np">careers@uucc.org.np</a></div></li>
   {% if site.contact_phone %}<li>{{ icon('phone', 20) }}<a href="tel:{{ site.contact_phone|replace(' ','') }}">{{ site.contact_phone }}</a></li>{% endif %}
   {% if site.contact_address %}<li>{{ icon('pin', 20) }}<span>{{ site.contact_address }}</span></li>{% endif %}
   {% if site.contact_hours %}<li>{{ icon('clock', 20) }}<span>{{ site.contact_hours }}</span></li>{% endif %}
