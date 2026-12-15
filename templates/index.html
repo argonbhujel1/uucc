@@ -20,6 +20,15 @@
 <section class="block dark" id="why"><div class="wrap"><div class="sec-head"><div><p class="kicker">The UUCC difference</p><h2>{{ site.why_title }}</h2></div></div>
 <div class="why-grid">{% for t, d in site.why_items|pairs %}<div class="why"><h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div></div></section>
 {% if site.show_projects_home %}<section class="block" id="projects"><div class="wrap"><div class="sec-head"><div><p class="kicker">Selected work</p><h2>{{ site.projects_title }}</h2></div><p>{{ site.projects_intro }}</p></div>{% include "_projects_grid.html" %}{% if projects %}<p class="more"><a class="textlink" href="{{ url_for('pub.projects') }}">Explore all projects ↗</a></p>{% endif %}</div></section>{% endif %}
-{% if site.show_partners_home and partners %}<section class="block alt" id="partners"><div class="wrap"><div class="sec-head"><div><p class="kicker">Built together</p><h2>{{ site.partners_title }}</h2></div><p>{{ site.partners_intro }}</p></div>{% include "_partners_grid.html" %}</div></section>{% endif %}
+{% if members %}<section class="block alt" id="team"><div class="wrap">
+<div class="sec-head"><div><p class="kicker">The people behind UUCC</p><h2>Meet our team</h2></div><p>Meet the people bringing ideas to life through technology, design and dependable digital solutions.</p></div>
+<div class="cards team-cards">
+{% for m in members[:4] %}<article class="card team-card">
+{% if m.photo_id %}<div class="team-photo"><img src="{{ url_for('pub.media', mid=m.photo_id) }}" alt="{{ m.name }}"></div>{% else %}<div class="team-photo team-photo-fallback" aria-hidden="true"><svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#eef2fb"/><circle cx="60" cy="44" r="22" fill="#0b1e45"/><path d="M20 110c8-28 28-42 40-42s32 14 40 42" fill="#0b1e45"/></svg></div>{% endif %}
+<h3>{{ m.name }}</h3><p class="role">{{ m.role }}</p>{% if m.bio %}<p class="muted">{{ m.bio }}</p>{% endif %}
+<div class="team-links">{% if m.linkedin %}<a href="{{ m.linkedin }}" rel="noopener" target="_blank">LinkedIn</a>{% endif %}{% if m.github %}<a href="{{ m.github }}" rel="noopener" target="_blank">GitHub</a>{% endif %}{% if m.email %}<a href="mailto:{{ m.email }}">Email</a>{% endif %}</div>
+</article>{% endfor %}
+</div><p class="more"><a class="textlink" href="{{ url_for('platform.team') }}">Meet the full team ↗</a></p>
+</div></section>{% endif %}
 <section class="block" id="contact"><div class="wrap split"><div class="split-head"><p class="kicker">Let's build something</p><h2>{{ site.contact_title }}</h2><p>{{ site.contact_intro }}</p>{% include "_contact_info.html" %}</div><div class="split-body">{% include "_contact_form.html" %}</div></div></section>
 {% endblock %}
