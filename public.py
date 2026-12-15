@@ -109,7 +109,7 @@ def contact():
             db.session.add(m)
             db.session.commit()
             s = get_settings()
-            send_contact_email(m, s["contact_notify_email"] or s["contact_email"])
+            send_contact_email(m, s["contact_notify_email"] or s["contact_email"] or "support@uucc.org.np")
             flash("Thank you. Your message has been sent and we will reply soon.", "ok")
             return redirect(url_for("pub.contact") + "#contact-form")
     return page("contact.html", "contact", "Contact", form=form, errors=errors)
