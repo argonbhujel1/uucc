@@ -1,0 +1,17 @@
+CATALOG = [
+("UUCC-WEB01","Website Development","Business Starter Website",9999,"Professional website for small businesses, shops and startups.",["Mobile-friendly design","Home, About, Services, Contact","WhatsApp integration","Basic SEO"],"one-time"),
+("UUCC-WEB02","Website Development","Professional Business Website",14999,"Complete professional online presence for growing companies.",["Custom UI/UX","Up to 8 pages","Contact forms","SEO setup","Responsive design"],"one-time"),
+("UUCC-WEB03","Website Development","E-commerce Website",24999,"Launch your own online store and sell products online.",["Product catalog","Shopping cart","Order management","Admin dashboard","Payment integration options"],"one-time"),
+("UUCC-WEB04","Website Development","School & College Website",19999,"Digital platforms for schools, colleges and educational institutions.",["Notices and announcements","Academic information","Results and downloads","Events and gallery","Admin management options"],"one-time"),
+("UUCC-WEB05","Website Development","Personal Portfolio Website",6999,"Showcase your skills, achievements and professional work.",["Personal profile","Projects and portfolio","Contact section","Responsive layout"],"one-time"),
+("UUCC-WEB06","Website Development","Landing Page Design",4999,"A focused landing page for products, campaigns and promotions.",["Custom landing page","Call-to-action buttons","WhatsApp inquiry","Mobile optimization"],"one-time"),
+("UUCC-SW01","Software Development","Custom Web Application",29999,"Tailor-made web applications designed around your business requirements.",["User authentication","Database integration","Admin dashboard","Custom functionality"],"one-time"),
+("UUCC-SW02","Software Development","Inventory & POS System",19999,"Manage products, stock and sales from one system.",["Stock management","Sales records","Product management","Reports and dashboard"],"one-time"),
+("UUCC-SW03","Software Development","Booking & Appointment System",14999,"Simplify customer appointments and reservations.",["Online booking","Appointment dashboard","Customer records","Booking management"],"one-time"),
+("UUCC-DM01","Digital Marketing & Branding","Social Media Management",7999,"Build your brand's social media presence.",["Content planning","Post designs","Captions and hashtags","Monthly content calendar"],"per month"),
+("UUCC-DM02","Digital Marketing & Branding","Digital Ads Setup",2999,"Set up advertising campaigns to reach potential customers.",["Campaign setup","Audience targeting","Ad creative guidance","Performance tracking setup"],"one-time"),
+("UUCC-DM03","Digital Marketing & Branding","Logo & Brand Identity",2999,"Create a consistent visual identity for your business.",["Custom logo concept","Color palette","Typography selection","Digital logo files"],"one-time"),
+("UUCC-AI01","AI, Automation & Support","AI & Business Automation",9999,"Automate repetitive business tasks with smart technology.",["Workflow automation","AI integration","Business process optimization","Custom automation solutions"],"one-time"),
+("UUCC-AI02","AI, Automation & Support","SEO Optimization",4999,"Improve your website's search engine readiness.",["On-page SEO","Meta titles and descriptions","Sitemap setup","Search indexing support"],"one-time"),
+("UUCC-SUP01","AI, Automation & Support","Website Maintenance",1999,"Keep your website maintained and running smoothly.",["Routine updates","Basic bug fixes","Website health checks","Technical assistance"],"per month")
+]
