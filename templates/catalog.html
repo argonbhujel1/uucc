@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="catalog-hero block"><div class="wrap">
+<p class="kicker">UUCC / DIGITAL SOLUTIONS CATALOG</p><h1>Technology. Software.<br><em>Built for your next step.</em></h1>
+<p class="lead">A practical catalog of digital services for startups, small businesses, schools, institutions and growing companies across Nepal.</p>
+<p class="catalog-disclaimer">All prices are proposed starting prices in NPR, not confirmed quotations. Final quotations depend on scope and requirements.</p>
+</div></section>
+<section class="block"><div class="wrap">
+<div class="sec-head"><div><p class="kicker">15 CATALOG ITEMS · 4 CATEGORIES</p><h2>Explore the catalog</h2></div><p>Choose a solution to view its inclusions, starting price and unique catalog code.</p></div>
+<div class="catalog-filter"><input id="catalogSearch" type="search" placeholder="Search by service, category or code…" aria-label="Search catalog"><div class="catalog-cats">{% for cat in categories %}<button type="button" class="{% if loop.first %}active{% endif %}" data-category="{{ cat }}">{{ cat }}</button>{% endfor %}</div></div>
+<div class="catalog-grid" id="catalogGrid">{% for item in catalog_items %}<a class="catalog-card" href="{{ url_for('pub.catalog_item', code=item.code) }}" data-category="{{ item.category }}" data-search="{{ (item.code ~ ' ' ~ item.name ~ ' ' ~ item.category ~ ' ' ~ item.description)|lower }}">
+<div class="catalog-card-top"><span>{{ item.category }}</span><b>{{ item.code }}</b></div><h3>{{ item.name }}</h3><p>{{ item.description }}</p><div class="catalog-card-bottom"><span><small>STARTING FROM</small><strong>Rs. {{ "{:,}".format(item.price) }}</strong><small>{{ item.period }}</small></span><b>View details ↗</b></div></a>{% endfor %}</div>
+<p class="catalog-empty" id="catalogEmpty" hidden>No catalog items match your search.</p>
+</div></section>
+<section class="block dark"><div class="wrap catalog-callout"><div><p class="kicker">HAVE A PROJECT IN MIND?</p><h2>Let's make it happen.</h2></div><a class="btn btn-line" href="mailto:hello@uucc.org.np?subject=UUCC%20Catalog%20Enquiry">Talk to UUCC ↗</a></div></section>
+<script>
+(()=>{const input=document.getElementById('catalogSearch'),cards=[...document.querySelectorAll('.catalog-card')],buttons=[...document.querySelectorAll('[data-category]')],empty=document.getElementById('catalogEmpty');let cat='All';function filter(){let n=0;cards.forEach(c=>{const ok=(cat==='All'||c.dataset.category===cat)&&c.dataset.search.includes(input.value.toLowerCase());c.hidden=!ok;if(ok)n++});empty.hidden=n!==0}buttons.forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.category;buttons.forEach(x=>x.classList.toggle('active',x===b));filter()}));input.addEventListener('input',filter)})();
+</script>
+{% endblock %}
