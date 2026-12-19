@@ -93,12 +93,9 @@ GROUPS = [
           "lines", "One per line: Title|Description"),
         F("projects_title", "Projects heading", "Selected work"),
         F("projects_intro", "Projects intro", "A look at what we have built and the technology behind it.", "textarea"),
-        F("partners_title", "Partners heading", "Technology partners"),
-        F("partners_intro", "Partners intro", "Organisations we work with.", "textarea"),
         F("contact_title", "Contact heading", "Start a conversation"),
         F("contact_intro", "Contact intro", "Tell us what you are trying to achieve. We will reply with practical next steps.", "textarea"),
         F("show_projects_home", "Show projects on homepage", "1", "bool"),
-        F("show_partners_home", "Show partners on homepage (only when a confirmed partner exists)", "1", "bool"),
     ]),
     ("about", "About, mission and values", [
         F("about_intro", "Company introduction",
@@ -132,7 +129,7 @@ GROUPS = [
         F("nav_cta_label", "Header button label", "Get in Touch", required=True),
         F("nav_cta_url", "Header button link", "/contact/", required=True),
         F("footer_about", "Footer description", "Practical technology services, digital infrastructure and software.", "textarea"),
-        F("footer_links", "Footer legal links", "Privacy Policy|/privacy-policy/\nTerms of Use|/terms/\nPartners|/partners/", "lines"),
+        F("footer_links", "Footer legal links", "Privacy Policy|/privacy-policy/\nTerms of Use|/terms/", "lines"),
         F("footer_copyright", "Copyright line", "© {year} UUCC, Universal Utility & Computing Company. All rights reserved.", help="{year} is replaced automatically."),
     ]),
     ("legal", "Privacy and terms", [
@@ -145,7 +142,7 @@ DEFAULTS = {f["key"]: f["default"] for _, _, fs in GROUPS for f in fs}
 BOOLS = {f["key"] for _, _, fs in GROUPS for f in fs if f["type"] == "bool"}
 
 SEO_PAGES = [("home", "Home"), ("about", "About"), ("services", "Services"), ("solutions", "Solutions"),
-             ("projects", "Projects"), ("partners", "Partners"), ("contact", "Contact")]
+             ("projects", "Projects"), ("contact", "Contact")]
 
 SERVICES = [
     ("website-development", "Website Development", "globe",
