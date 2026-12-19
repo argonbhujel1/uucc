@@ -48,7 +48,13 @@ Messages are stored in a protected database and are accessible only to authorise
 You can ask us to access, correct or delete the information you sent us by contacting us using the details on the contact page.
 
 ## Changes
-We may update this policy from time to time. The current version is always published on this page."""
+We may update this policy from time to time. The current version is always published on this page.
+
+## Contact
+For privacy questions, requests about your personal information, or questions about these website terms, contact UUCC at:
+
+- General and company contact: argon@uucc.org.np
+- Support: support@uucc.org.np"""
 
 TERMS = PLACEHOLDER + """
 
@@ -65,7 +71,13 @@ We aim to keep information accurate and current but provide it without warranty.
 This website may link to third-party sites. UUCC is not responsible for their content or practices.
 
 ## Changes
-We may update these terms at any time. Continued use of the website means you accept the updated terms."""
+We may update these terms at any time. Continued use of the website means you accept the updated terms.
+
+## Contact
+For privacy questions, requests about your personal information, or questions about these website terms, contact UUCC at:
+
+- General and company contact: argon@uucc.org.np
+- Support: support@uucc.org.np"""
 
 GROUPS = [
     ("general", "General and brand", [
