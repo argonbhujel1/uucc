@@ -24,6 +24,11 @@ def get_settings():
                     s[row.key] = row.value or ""
         except SQLAlchemyError:
             db.session.rollback()
+        legal_contact = "\\n\\n## Contact\\nFor privacy questions, requests about your personal information, or questions about these website terms, contact UUCC at:\\n\\n- General and company contact: argon@uucc.org.np\\n- Support: support@uucc.org.np"
+        for key in ("privacy_body", "terms_body"):
+            body = s.get(key, "")
+            if "argon@uucc.org.np" not in body or "support@uucc.org.np" not in body:
+                s[key] = body.rstrip() + legal_contact
         for k in content.BOOLS:
             s[k] = str(s[k]) == "1"
         g.settings = s
