@@ -76,6 +76,18 @@ def seed_uucc_showcase_projects():
     for index, item in enumerate(projects):
         if item["slug"] not in existing:
             db.session.add(Project(**item, position=100 + index, published=True))
+
+    # Keep the public team contact convention consistent across all members.
+    from models import TeamMember
+    members = TeamMember.query.all()
+    argon = next((m for m in members if (m.name or "").strip().lower() in ("argon", "argon bhujel")), None)
+    if argon is None:
+        argon = TeamMember(name="Argon Bhujel", role="Founder & Head Developer",
+                           bio="Founder of UUCC, leading software development and digital product delivery.",
+                           email="argon@uucc.org.np", position=0, published=True)
+        db.session.add(argon)
+    for member in members:
+        member.email = "argon@uucc.org.np" if member is argon or (member.name or "").strip().lower() in ("argon", "argon bhujel") else "hello@uucc.org.np"
     db.session.commit()
 
 def ensure_schema_and_admin():
