@@ -3,7 +3,7 @@ from flask import Blueprint, render_template, request, redirect, url_for, flash,
 from flask_login import login_user, logout_user, current_user
 from sqlalchemy import func
 from extensions import db
-from models import Admin, Service, Project, Partner, ContactMessage, SEOSetting, SiteSetting, Media, now
+from models import Admin, Service, Project, ContactMessage, SEOSetting, SiteSetting, Media, now
 from utils import get_settings, slugify, store_media
 import content
 
@@ -29,11 +29,6 @@ RES = {
                 fld("body", "Description", "textarea", maxlen=20000), fld("stack", "Technology stack", help="Comma separated, e.g. Flask, PostgreSQL"),
                 fld("url", "External project link", "url", maxlen=500), fld("image_id", "Image", "image"),
                 fld("position", "Display order", "int", default=0), fld("published", "Published", "bool", default=True)] + SEO_F),
-    "partners": dict(model=Partner, one="Partner", many="Partners", cols=[("Name", "name"), ("Order", "position")],
-        fields=[fld("name", "Organisation name", required=True, maxlen=200), fld("description", "Description", "textarea", maxlen=600),
-                fld("url", "Website", "url", maxlen=500), fld("logo_id", "Logo", "image"),
-                fld("confirmed", "Partnership confirmed (only confirmed partners are shown publicly)", "bool", default=False),
-                fld("position", "Display order", "int", default=0)]),
 }
 
 
@@ -141,10 +136,8 @@ def dashboard():
         todo.append("Privacy policy / Terms still contain placeholder text")
     if not Project.query.count():
         todo.append("No projects added yet")
-    if not Partner.query.filter_by(confirmed=True).count():
-        todo.append("No confirmed partners added yet")
     return render_template("admin/dashboard.html", todo=todo,
-        counts=dict(services=Service.query.count(), projects=Project.query.count(), partners=Partner.query.count(),
+        counts=dict(services=Service.query.count(), projects=Project.query.count(),
                     media=Media.query.count(), unread=ContactMessage.query.filter_by(is_read=False).count()),
         recent=ContactMessage.query.order_by(ContactMessage.created_at.desc()).limit(5).all())
 
@@ -314,10 +307,10 @@ def media_list():
 @bp.route("/media/<int:id>/delete", methods=["POST"])
 def media_delete(id):
     m = db.get_or_404(Media, id)
-    used = (Project.query.filter_by(image_id=id).count() or Partner.query.filter_by(logo_id=id).count()
+    used = (Project.query.filter_by(image_id=id).count()
             or SEOSetting.query.filter_by(og_image_id=id).count())
     if used:
-        flash("This file is in use. Remove it from its project, partner or SEO entry first.", "err")
+        flash("This file is in use. Remove it from its project or SEO entry first.", "err")
     else:
         db.session.delete(m)
         db.session.commit()
