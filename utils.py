@@ -158,7 +158,7 @@ def register_helpers(app):
         except SQLAlchemyError:
             db.session.rollback()
             fs = []
-        return dict(groups_nav=[(g[0], g[1]) for g in content.GROUPS], footer_services=fs, site=s, nav_items=pairs(s["nav_items"]), footer_links=pairs(s["footer_links"]),
+        return dict(groups_nav=[(g[0], g[1]) for g in content.GROUPS], footer_services=fs, site=s, nav_items=[x for x in pairs(s["nav_items"]) if x[0].strip().lower() != "partners" and x[1].strip().rstrip("/") != "/partners"], footer_links=[x for x in pairs(s["footer_links"]) if x[0].strip().lower() != "partners" and x[1].strip().rstrip("/") != "/partners"],
                     copyright=s["footer_copyright"].replace("{year}", str(year)), site_url=base,
                     org_schema=org, asset_v=current_app.config["ASSET_VERSION"], is_active=active,
                     wa_link=("https://wa.me/" + wa) if wa else "", year=year)
