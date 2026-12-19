@@ -3,7 +3,7 @@ from xml.sax.saxutils import escape as xesc
 from flask import Blueprint, render_template, request, redirect, url_for, flash, abort, Response, current_app
 from datetime import datetime, timedelta
 from extensions import db
-from models import Service, Project, Partner, TeamMember, ContactMessage, SEOSetting, Media, now
+from models import Service, Project, TeamMember, ContactMessage, SEOSetting, Media, now
 from utils import get_settings, client_ip, send_contact_email
 from catalog_data import CATALOG
 
@@ -39,7 +39,6 @@ def index():
     return page("index.html", "home", services=published(Service).all(),
                 projects=published(Project).limit(3).all(),
                 catalog_items=[dict(code=x[0], category=x[1], name=x[2], price=x[3], description=x[4], features=x[5], period=x[6]) for x in CATALOG],
-                partners=Partner.query.filter_by(confirmed=True).order_by(Partner.position).all(),
                 members=TeamMember.query.filter_by(published=True).order_by(TeamMember.position, TeamMember.id).all(),
                 form={}, errors={})
 
@@ -92,12 +91,6 @@ def project(slug):
     p = published(Project).filter_by(slug=slug).first_or_404()
     return page("project_detail.html", None, p.seo_title or p.title, p.seo_description or p.summary,
                 image_id=p.image_id, project=p)
-
-
-@bp.route("/partners/")
-def partners():
-    return page("partners.html", "partners", "Partners",
-                partners=Partner.query.filter_by(confirmed=True).order_by(Partner.position, Partner.id).all())
 
 
 @bp.route("/contact/", methods=["GET", "POST"])
@@ -164,7 +157,7 @@ def sitemap():
     base = current_app.config["SITE_URL"]
     noindex = {r.key for r in SEOSetting.query.filter_by(noindex=True)}
     pages = [("home", "/"), ("about", "/about/"), ("services", "/services/"), ("catalog", "/catalog/"), ("solutions", "/solutions/"),
-             ("projects", "/projects/"), ("partners", "/partners/"), ("contact", "/contact/"), ("team", "/team/"), ("case-studies", "/case-studies/"), ("insights", "/insights/"), ("faq", "/faq/"), ("packages", "/packages/"), ("careers", "/careers/"), ("testimonials", "/testimonials/"), ("quote", "/request-quote/"), ("brief", "/project-brief/")]
+             ("projects", "/projects/"), ("contact", "/contact/"), ("team", "/team/"), ("case-studies", "/case-studies/"), ("insights", "/insights/"), ("faq", "/faq/"), ("packages", "/packages/"), ("careers", "/careers/"), ("testimonials", "/testimonials/"), ("quote", "/request-quote/"), ("brief", "/project-brief/")]
     items = [(base + p, None) for k, p in pages if k not in noindex]
     items += [(base + "/privacy-policy/", None), (base + "/terms/", None)]
     items += [(base + "/catalog/" + x[0] + "/", None) for x in CATALOG]
