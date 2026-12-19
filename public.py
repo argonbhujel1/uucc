@@ -52,6 +52,11 @@ def services():
     return page("services.html", "services", "Services", services=published(Service).all())
 
 
+@bp.route("/catalog/")
+def catalog():
+    return page("services.html", "services", "Service Catalog", services=published(Service).all())
+
+
 @bp.route("/services/<slug>/")
 def service(slug):
     sv = published(Service).filter_by(slug=slug).first_or_404()
