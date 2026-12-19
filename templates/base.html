@@ -57,6 +57,7 @@
             </ul>
           </details>
         </li>
+        <li><a href="/catalog/"{% if request.path.startswith("/catalog") %} aria-current="page"{% endif %}>Catalog</a></li>
       </ul>
       <a class="btn btn-solid nav-cta" href="{{ url_for('platform.request_quote') }}">Request a Quote</a>
     </nav>
