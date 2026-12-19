@@ -23,6 +23,61 @@ def seed():
 
 
 
+
+def seed_uucc_showcase_projects():
+    """Import the active delivery portfolio from the former Argon showcase.
+    Idempotent: never overwrites or removes projects already managed in UUCC.
+    """
+    from models import Project
+
+    projects = [
+        {
+            "slug": "uucc-company-platform",
+            "title": "UUCC — Company Website",
+            "summary": "The official UUCC website and digital solutions platform, presenting the company, services, catalog and ways to work with our team.",
+            "body": "Project type: Company platform\\n\\nDelivered by UUCC as the company's official digital home. The platform brings together company information, service pages, a digital solutions catalog, project showcase and contact pathways.",
+            "stack": "Flask, Python, JavaScript, PostgreSQL",
+            "url": "https://uucc.org.np/",
+        },
+        {
+            "slug": "new-vision-academy",
+            "title": "New Vision Academy",
+            "summary": "A school website presenting academic information, admissions, notices, facilities and contact details for the school community.",
+            "body": "Project type: Education / School website\\n\\nDesigned and developed by UUCC to give the school a clear, accessible online presence for parents, students and prospective families. The website organizes school information, admissions details, notices, facilities and contact information.",
+            "stack": "Web Development, HTML, CSS, JavaScript",
+            "url": "https://www.newvisionacademy.com.np/",
+        },
+        {
+            "slug": "kathmandu-rayzers",
+            "title": "Kathmandu Rayzers",
+            "summary": "The official digital platform for Kathmandu Rayzers, a Nepal football club, delivered by UUCC as Technology Partner.",
+            "body": "Project type: Sports / Football club website\\n\\nDelivered by UUCC as Technology Partner. The platform supports the club's digital presence and provides a dedicated place for club information, updates and supporter engagement.",
+            "stack": "Web Development, JavaScript, HTML, CSS",
+            "url": "https://kathmandurayzers.uucc.org.np/",
+        },
+        {
+            "slug": "sr-travels",
+            "title": "SR Travels & Tours",
+            "summary": "A business website for SR Travels & Tours, building a clear online presence for its travel services and customer enquiries.",
+            "body": "Project type: Travel / Business website\\n\\nDesigned and developed by UUCC to help SR Travels & Tours present its business online and make it easier for visitors to discover the service and get in touch.",
+            "stack": "Web Development, HTML, CSS, JavaScript",
+            "url": "https://srtravels.argan.com.np/",
+        },
+        {
+            "slug": "dharan-bulls-fc",
+            "title": "Dharan Bulls FC",
+            "summary": "The official club website concept and digital platform for Dharan Bulls FC, built and maintained by UUCC.",
+            "body": "Project type: Sports / Football club website\\n\\nBuilt by UUCC for Dharan Bulls FC. The platform gives the club a dedicated digital home for club identity, news, team information, fixtures and supporter updates.",
+            "stack": "Flask, Python, JavaScript, PostgreSQL",
+            "url": "https://dharanbullsfootballclub.onrender.com/",
+        },
+    ]
+    existing = {p.slug for p in Project.query.all()}
+    for index, item in enumerate(projects):
+        if item["slug"] not in existing:
+            db.session.add(Project(**item, position=100 + index, published=True))
+    db.session.commit()
+
 def ensure_schema_and_admin():
     """Bootstrap missing platform tables + admin from env.
     Safe to call repeatedly. Lets content manager / workspace work
@@ -172,8 +227,10 @@ def create_app():
         app._schema_bootstrapped = True
         try:
             ensure_schema_and_admin()
+            seed_uucc_showcase_projects()
         except Exception:
-            app.logger.exception("Schema/admin bootstrap failed")
+            db.session.rollback()
+            app.logger.exception("Schema/admin/project bootstrap failed")
 
     @app.get("/healthz")
     def healthz():
