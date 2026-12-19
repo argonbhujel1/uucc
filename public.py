@@ -38,7 +38,7 @@ def published(model):
 def index():
     return page("index.html", "home", services=published(Service).all(),
                 projects=published(Project).limit(3).all(),
-                catalog_items=[dict(code=x[0], category=x[1], name=x[2], price=x[3], description=x[4], features=x[5], period=x[6]) for x in CATALOG[:6]],
+                catalog_items=[dict(code=x[0], category=x[1], name=x[2], price=x[3], description=x[4], features=x[5], period=x[6]) for x in CATALOG],
                 partners=Partner.query.filter_by(confirmed=True).order_by(Partner.position).all(),
                 members=TeamMember.query.filter_by(published=True).order_by(TeamMember.position, TeamMember.id).all(),
                 form={}, errors={})
