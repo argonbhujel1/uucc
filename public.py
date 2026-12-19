@@ -54,8 +54,18 @@ def services():
 
 @bp.route("/catalog/")
 def catalog():
-    return page("services.html", "services", "Service Catalog", services=published(Service).all())
+    items = [dict(code=x[0], category=x[1], name=x[2], price=x[3], description=x[4], features=x[5], period=x[6]) for x in CATALOG]
+    categories = ["All", "Website Development", "Software Development", "Digital Marketing & Branding", "AI, Automation & Support"]
+    return page("catalog.html", "catalog", "Digital Solutions Catalog", catalog_items=items, categories=categories)
 
+
+@bp.route("/catalog/<code>/")
+def catalog_item(code):
+    row = next((x for x in CATALOG if x[0].lower() == code.lower()), None)
+    if row is None:
+        abort(404)
+    item = dict(code=row[0], category=row[1], name=row[2], price=row[3], description=row[4], features=row[5], period=row[6])
+    return page("catalog_detail.html", None, item["name"] + " | " + item["code"], item["description"], item=item)
 
 @bp.route("/services/<slug>/")
 def service(slug):
@@ -151,10 +161,11 @@ def robots():
 def sitemap():
     base = current_app.config["SITE_URL"]
     noindex = {r.key for r in SEOSetting.query.filter_by(noindex=True)}
-    pages = [("home", "/"), ("about", "/about/"), ("services", "/services/"), ("solutions", "/solutions/"),
+    pages = [("home", "/"), ("about", "/about/"), ("services", "/services/"), ("catalog", "/catalog/"), ("solutions", "/solutions/"),
              ("projects", "/projects/"), ("partners", "/partners/"), ("contact", "/contact/"), ("team", "/team/"), ("case-studies", "/case-studies/"), ("insights", "/insights/"), ("faq", "/faq/"), ("packages", "/packages/"), ("careers", "/careers/"), ("testimonials", "/testimonials/"), ("quote", "/request-quote/"), ("brief", "/project-brief/")]
     items = [(base + p, None) for k, p in pages if k not in noindex]
     items += [(base + "/privacy-policy/", None), (base + "/terms/", None)]
+    items += [(base + "/catalog/" + x[0] + "/", None) for x in CATALOG]
     items += [("%s/services/%s/" % (base, x.slug), x.updated_at) for x in published(Service)]
     items += [("%s/projects/%s/" % (base, x.slug), x.updated_at) for x in published(Project)]
     from models import BlogPost
