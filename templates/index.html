@@ -17,6 +17,12 @@
 <div class="sec-head"><div><p class="kicker">What we do</p><h2>{{ site.services_title }}</h2></div><p>{{ site.services_intro }}</p></div>
 <ul class="svc-list">{% for sv in services %}<li class="reveal"><a href="{{ url_for('pub.service', slug=sv.slug) }}"><span class="svc-ic">{{ icon(sv.icon, 26) }}</span><span class="svc-t">{{ sv.title }}</span><span class="svc-s">{{ sv.summary }}</span><span class="svc-go">{{ icon('arrow', 22) }}<span class="sr">View {{ sv.title }}</span></span></a></li>{% else %}<li class="empty">Services will appear here once they are added in the admin dashboard.</li>{% endfor %}</ul>
 </div></section>
+<section class="block catalog-home"><div class="wrap">
+<div class="sec-head"><div><p class="kicker">UUCC / WHATSAPP BUSINESS CATALOG</p><h2>Digital solutions, clearly priced.</h2></div><p>Explore our ready-to-discuss starting packages for websites, software, branding, automation and support.</p></div>
+<div class="catalog-home-grid">{% for item in catalog_items %}<a class="catalog-home-card" href="{{ url_for('pub.catalog_item', code=item.code) }}"><span>{{ item.code }}</span><h3>{{ item.name }}</h3><p>{{ item.description }}</p><strong>Rs. {{ "{:,}".format(item.price) }} <small>{{ item.period }}</small></strong><b>View catalog item ↗</b></a>{% endfor %}</div>
+<p class="more"><a class="textlink" href="{{ url_for('pub.catalog') }}">Browse all 15 catalog items ↗</a></p>
+<p class="catalog-disclaimer">All prices are proposed starting prices in NPR, not confirmed quotations. Final pricing depends on project scope and requirements.</p>
+</div></section>
 <section class="block dark" id="why"><div class="wrap"><div class="sec-head"><div><p class="kicker">The UUCC difference</p><h2>{{ site.why_title }}</h2></div></div>
 <div class="why-grid">{% for t, d in site.why_items|pairs %}<div class="why"><h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div></div></section>
 {% if site.show_projects_home %}<section class="block" id="projects"><div class="wrap"><div class="sec-head"><div><p class="kicker">Selected work</p><h2>{{ site.projects_title }}</h2></div><p>{{ site.projects_intro }}</p></div>{% include "_projects_grid.html" %}{% if projects %}<p class="more"><a class="textlink" href="{{ url_for('pub.projects') }}">Explore all projects ↗</a></p>{% endif %}</div></section>{% endif %}
