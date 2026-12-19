@@ -123,7 +123,7 @@ p{margin:0 0 1em}
 .why h3{margin-bottom:.7rem;font-size:1.15rem}
 .why p{font-size:.97rem;margin:0;color:#b7c5e6}
 
-/* projects, partners, solutions */
+/* projects and solutions */
 .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.25rem}
 .proj-img{display:block;aspect-ratio:16/10;background:var(--mist);overflow:hidden;border:1px solid var(--line);margin-bottom:1.1rem}
 .proj-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
@@ -135,13 +135,14 @@ p{margin:0 0 1em}
 .tags{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:0 0 1rem}
 .tags li{font-size:.82rem;padding:.2rem .6rem;background:var(--mist);color:var(--navy-2);font-weight:500}
 .more{margin-top:2rem}
-.partner-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2rem}
-.plogo{display:grid;place-items:center;height:110px;background:#fff;border:1px solid var(--line);padding:1rem;text-decoration:none;margin-bottom:1rem;transition:border-color .2s}
-a.plogo:hover{border-color:var(--blue)}
-.plogo img{max-height:70px;width:auto;filter:grayscale(1);opacity:.85;transition:filter .3s,opacity .3s}
-a.plogo:hover img{filter:none;opacity:1}
-.pname{font:600 1.2rem var(--f-head);color:var(--navy)}
-.partner-grid h3{font-size:1.05rem}.partner-grid p{color:var(--muted);font-size:.95rem;margin:.3rem 0 0}
+.capability-marquee{overflow:hidden;background:#07142f;color:#fff;border-block:1px solid rgba(255,255,255,.12);padding:1.05rem 0;}
+.marquee-track{display:flex;width:max-content;animation:uucc-marquee 38s linear infinite;}
+.marquee-group{display:flex;align-items:center;flex:none;gap:2rem;padding-right:2rem;white-space:nowrap;}
+.marquee-group span{font:600 .88rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:#e5edff;}
+.marquee-group i{font-style:normal;color:#6f9fff;font-size:1.1rem;}
+.capability-marquee:hover .marquee-track{animation-play-state:paused;}
+@keyframes uucc-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none;transform:none}.marquee-group[aria-hidden=true]{display:none}}
 .sol-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .sol{padding:2rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .25s}
 .sol:hover{background:var(--paper)}
