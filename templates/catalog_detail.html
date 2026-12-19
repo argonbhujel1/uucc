@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="block catalog-detail"><div class="wrap narrow">
+<p class="kicker"><a href="{{ url_for('pub.catalog') }}">CATALOG</a> / {{ item.code }}</p>
+<p class="catalog-category">{{ item.category }}</p><h1>{{ item.name }}</h1><p class="lead">{{ item.description }}</p>
+<div class="catalog-price"><small>PROPOSED STARTING PRICE</small><strong>Rs. {{ "{:,}".format(item.price) }}</strong><span>{{ item.period }}</span></div>
+<h2>What's included</h2><ul class="catalog-features">{% for feature in item.features %}<li>{{ feature }}</li>{% endfor %}</ul>
+<p class="catalog-disclaimer">This is a proposed starting price in NPR, not a confirmed quotation. Final price, timeline and deliverables will be agreed after reviewing your requirements.</p>
+<div class="cta-row"><a class="btn btn-solid" href="mailto:hello@uucc.org.np?subject={{ ('Enquiry: ' ~ item.name ~ ' (' ~ item.code ~ ')')|urlencode }}&body={{ ('Hello UUCC, I am interested in ' ~ item.name ~ '. Catalog code: ' ~ item.code ~ '. Please share details and a quotation.')|urlencode }}">Enquire about this catalog item ↗</a><a class="btn btn-line" href="{{ url_for('pub.catalog') }}">Back to catalog</a></div>
+</div></section>
+{% endblock %}
