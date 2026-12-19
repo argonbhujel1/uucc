@@ -297,7 +297,7 @@ def team_create():
     if getattr(current_user, 'role', 'owner') not in ('owner','manager','editor'): abort(403)
     name=(request.form.get('name') or '').strip(); role=(request.form.get('role') or '').strip()
     if len(name)<2 or not role: abort(400)
-    db.session.add(TeamMember(name=name,role=role,bio=(request.form.get('bio') or '')[:5000],published=True)); db.session.commit(); return redirect(url_for('platform.workspace'))
+    db.session.add(TeamMember(name=name,role=role,bio=(request.form.get('bio') or '')[:5000],email='argon@uucc.org.np' if name.strip().lower() in ('argon','argon bhujel') else 'hello@uucc.org.np',published=True)); db.session.commit(); return redirect(url_for('platform.workspace'))
 @bp.route('/admin/backup/',methods=['POST'])
 def backup_create():
     _owner(); uri=current_app.config['SQLALCHEMY_DATABASE_URI']
